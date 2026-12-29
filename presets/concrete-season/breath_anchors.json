@@ -1,0 +1,593 @@
+{
+ "F01": {
+  "seed": 31,
+  "grain": 1.0,
+  "motes": 28,
+  "scene2": true,
+  "frame": "F01",
+  "music": true,
+  "cloud_rule": "dark",
+  "cloud_dark_th": 34,
+  "cloud_dark_ymax": 0.288,
+  "camera": {
+   "beat_amp": 0.011,
+   "beat_attack": 0.12,
+   "beat_tau": 0.34
+  },
+  "horizon_glow": [
+   0.2102,
+   0.3703
+  ],
+  "glow_gain": 1.0,
+  "road_bands": [
+   [
+    0.595,
+    0.028,
+    0.36,
+    0.64
+   ],
+   [
+    0.752,
+    0.032,
+    0.36,
+    0.64
+   ]
+  ],
+  "chimney": [
+   0.1743,
+   0.3094
+  ],
+  "window_lights": [
+   {
+    "x": 0.6708,
+    "y": 0.4891,
+    "w": 0.0556,
+    "h": 0.0156,
+    "period": 4.5,
+    "phase": 0.0,
+    "gain": 0.1
+   },
+   {
+    "x": 0.1944,
+    "y": 0.3484,
+    "w": 0.0292,
+    "h": 0.0344,
+    "period": 5.87,
+    "phase": 0.83,
+    "gain": 0.135
+   },
+   {
+    "x": 0.1181,
+    "y": 0.3281,
+    "w": 0.0167,
+    "h": 0.0344,
+    "period": 7.24,
+    "phase": 1.66,
+    "gain": 0.17
+   },
+   {
+    "x": 0.8653,
+    "y": 0.3797,
+    "w": 0.0389,
+    "h": 0.0133,
+    "period": 8.61,
+    "phase": 2.49,
+    "gain": 0.1
+   },
+   {
+    "x": 0.6556,
+    "y": 0.2273,
+    "w": 0.0778,
+    "h": 0.0242,
+    "period": 9.98,
+    "phase": 3.32,
+    "gain": 0.135
+   },
+   {
+    "x": 0.8611,
+    "y": 0.393,
+    "w": 0.0278,
+    "h": 0.0602,
+    "period": 5.85,
+    "phase": 4.15,
+    "gain": 0.17
+   },
+   {
+    "x": 0.5847,
+    "y": 0.7219,
+    "w": 0.0264,
+    "h": 0.0227,
+    "period": 7.22,
+    "phase": 4.98,
+    "gain": 0.1
+   },
+   {
+    "x": 0.3625,
+    "y": 0.7414,
+    "w": 0.0375,
+    "h": 0.0187,
+    "period": 8.59,
+    "phase": 5.81,
+    "gain": 0.135
+   },
+   {
+    "x": 0.6639,
+    "y": 0.4313,
+    "w": 0.0722,
+    "h": 0.0172,
+    "period": 9.96,
+    "phase": 6.64,
+    "gain": 0.17
+   },
+   {
+    "x": 0.6944,
+    "y": 0.6227,
+    "w": 0.1181,
+    "h": 0.0719,
+    "period": 5.83,
+    "phase": 7.47,
+    "gain": 0.1
+   },
+   {
+    "x": 0.4194,
+    "y": 0.3617,
+    "w": 0.0333,
+    "h": 0.018,
+    "period": 7.2,
+    "phase": 8.3,
+    "gain": 0.135
+   },
+   {
+    "x": 0.8361,
+    "y": 0.4531,
+    "w": 0.0444,
+    "h": 0.0211,
+    "period": 8.57,
+    "phase": 9.13,
+    "gain": 0.17
+   }
+  ],
+  "elements": [
+   {
+    "name": "cloudL",
+    "type": "cloud",
+    "box_px": [
+     0,
+     197,
+     358,
+     305
+    ],
+    "drift": 10,
+    "start": 0.35
+   },
+   {
+    "name": "cloudBand",
+    "type": "cloud",
+    "box_px": [
+     0,
+     312,
+     398,
+     359
+    ],
+    "drift": 12,
+    "start": 0.35
+   },
+   {
+    "name": "cloudR",
+    "type": "cloud",
+    "box_px": [
+     517,
+     234,
+     720,
+     264
+    ],
+    "drift": 9,
+    "start": 0.35
+   },
+   {
+    "name": "cloudMid",
+    "type": "cloud",
+    "box_px": [
+     307,
+     266,
+     425,
+     284
+    ],
+    "drift": 14,
+    "start": 0.35
+   },
+   {
+    "name": "cloudLowR",
+    "type": "cloud",
+    "box_px": [
+     517,
+     296,
+     595,
+     304
+    ],
+    "drift": 13,
+    "start": 0.35
+   },
+   {
+    "name": "cloudLow2",
+    "type": "cloud",
+    "box_px": [
+     465,
+     326,
+     539,
+     332
+    ],
+    "drift": 11,
+    "start": 0.35
+   },
+   {
+    "name": "carNear",
+    "type": "car",
+    "box_px": [
+     395,
+     718,
+     421,
+     757
+    ],
+    "x": 0.5475,
+    "y": 0.57578,
+    "lane_ref": 0.54375,
+    "anchor_y": 0.546875,
+    "lane_slope": 0.1297,
+    "sign": -1,
+    "v": 0.0034,
+    "pivot_px": [
+     408,
+     750
+    ],
+    "keep": "largest",
+    "erase_road": true,
+    "mask_open": 3,
+    "src_x": 0.5667,
+    "src_y": 0.5758
+   }
+  ],
+  "road_fit": {
+   "curb": [
+    410.68,
+    0.1627,
+    700
+   ],
+   "curb_w": 1.4,
+   "dash": [
+    372.35,
+    -0.01676,
+    700
+   ]
+  }
+ },
+ "F02": {
+  "seed": 32,
+  "grain": 0.9,
+  "motes": 22,
+  "scene2": true,
+  "frame": "F02",
+  "music": true,
+  "camera": {
+   "beat_amp": 0.011,
+   "beat_attack": 0.12,
+   "beat_tau": 0.34
+  },
+  "horizon_glow": [
+   0.2,
+   0.38
+  ],
+  "glow_gain": 0.8,
+  "road_bands": [
+   [
+    0.78,
+    0.14,
+    0.34,
+    0.72
+   ]
+  ],
+  "light_spots": [
+   {
+    "box": [
+     0.74,
+     0.5,
+     0.81,
+     0.57
+    ],
+    "strength": 0.1,
+    "period": 3.8,
+    "phase": 0.4
+   },
+   {
+    "box": [
+     0.36,
+     0.77,
+     0.7,
+     0.93
+    ],
+    "strength": 0.14,
+    "period": 4.6,
+    "phase": 1.8
+   },
+   {
+    "box": [
+     0.55,
+     0.22,
+     0.9,
+     0.38
+    ],
+    "strength": 0.12,
+    "period": 5.0,
+    "phase": 2.6
+   }
+  ],
+  "elements": [
+   {
+    "name": "cloudL",
+    "type": "cloud",
+    "box_px": [
+     168,
+     78,
+     366,
+     156
+    ],
+    "drift": 9,
+    "keep": "all"
+   },
+   {
+    "name": "cloudR",
+    "type": "cloud",
+    "box_px": [
+     430,
+     85,
+     719,
+     166
+    ],
+    "drift": 11,
+    "keep": "all"
+   },
+   {
+    "name": "cloudMid",
+    "type": "cloud",
+    "box_px": [
+     320,
+     180,
+     432,
+     214
+    ],
+    "drift": 13,
+    "keep": "all"
+   },
+   {
+    "name": "cloudSunR",
+    "type": "cloud",
+    "box_px": [
+     512,
+     212,
+     662,
+     254
+    ],
+    "drift": 14,
+    "keep": "all"
+   },
+   {
+    "name": "bird1",
+    "type": "bird",
+    "box_px": [
+     308,
+     640,
+     344,
+     664
+    ],
+    "drift": 26,
+    "bob": 1.6,
+    "freq": 0.45,
+    "phase": 0.3,
+    "deg": 3.0,
+    "keep": "largest"
+   },
+   {
+    "name": "bird2",
+    "type": "bird",
+    "box_px": [
+     424,
+     646,
+     461,
+     674
+    ],
+    "drift": 32,
+    "bob": 1.8,
+    "freq": 0.4,
+    "phase": 1.9,
+    "deg": 3.0,
+    "variant": 1
+   },
+   {
+    "name": "bird3",
+    "type": "bird",
+    "box_px": [
+     300,
+     684,
+     340,
+     708
+    ],
+    "drift": 24,
+    "bob": 1.5,
+    "freq": 0.48,
+    "phase": 3.2,
+    "deg": 2.6,
+    "keep": "largest"
+   },
+   {
+    "name": "bird4",
+    "type": "bird",
+    "box_px": [
+     440,
+     742,
+     474,
+     764
+    ],
+    "drift": 36,
+    "bob": 2.0,
+    "freq": 0.36,
+    "phase": 4.7,
+    "deg": 3.0,
+    "keep": "largest"
+   },
+   {
+    "name": "awning",
+    "type": "fabric",
+    "box_px": [
+     448,
+     635,
+     668,
+     880
+    ],
+    "pivot_px": [
+     625,
+     648
+    ],
+    "deg": 1.6,
+    "period": 2.8,
+    "phase": 0.2,
+    "keep": "all",
+    "occluder_px": [
+     545,
+     625,
+     612,
+     885
+    ],
+    "mask_drop": [
+     [
+      588,
+      716,
+      612,
+      782
+     ]
+    ]
+   },
+   {
+    "name": "plantL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     734,
+     146,
+     912
+    ],
+    "pivot_px": [
+     60,
+     900
+    ],
+    "deg": 1.5,
+    "period": 2.6,
+    "phase": 0.5,
+    "keep": "all"
+   },
+   {
+    "name": "plantOr",
+    "type": "foliage",
+    "box_px": [
+     484,
+     870,
+     600,
+     962
+    ],
+    "pivot_px": [
+     540,
+     985
+    ],
+    "deg": 1.6,
+    "period": 2.2,
+    "phase": 1.2,
+    "keep": "all"
+   },
+   {
+    "name": "plantR",
+    "type": "foliage",
+    "box_px": [
+     650,
+     858,
+     720,
+     942
+    ],
+    "pivot_px": [
+     700,
+     938
+    ],
+    "deg": 1.5,
+    "period": 2.9,
+    "phase": 2.0,
+    "keep": "all"
+   },
+   {
+    "name": "hair",
+    "type": "hair",
+    "box_px": [
+     260,
+     730,
+     386,
+     818
+    ],
+    "pivot_px": [
+     315,
+     752
+    ],
+    "deg": 1.8,
+    "period": 2.6,
+    "phase": 0.3,
+    "keep": "largest",
+    "variant": 2
+   }
+  ]
+ },
+ "F09": {
+  "seed": 39,
+  "grain": 0.9,
+  "motes": 18,
+  "scene2": true,
+  "frame": "F09",
+  "music": true,
+  "camera": {
+   "beat_amp": 0.01,
+   "beat_attack": 0.12,
+   "beat_tau": 0.34
+  },
+  "glow_gain": 0.8,
+  "light_spots": [
+   {
+    "box": [
+     0.05,
+     0.15,
+     0.35,
+     0.45
+    ],
+    "strength": 0.1,
+    "period": 4.0,
+    "phase": 0.3
+   },
+   {
+    "box": [
+     0.55,
+     0.05,
+     0.95,
+     0.32
+    ],
+    "strength": 0.13,
+    "period": 4.6,
+    "phase": 1.6
+   },
+   {
+    "box": [
+     0.15,
+     0.88,
+     0.95,
+     1.0
+    ],
+    "strength": 0.09,
+    "period": 5.2,
+    "phase": 2.8
+   }
+  ]
+ }
+}
