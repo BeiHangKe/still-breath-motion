@@ -59,3 +59,15 @@
 修复：在 `breath_scene4.py` 收敛为 `MOTION_GAIN=1.00`、`LIGHT_GAIN=1.00`、`DRIFT_GAIN=0.55`、`MOTE_GAIN=0.80`、`ZOOM_GAIN=0.30`、`PAN_GAIN=0.25`、`BEAT_GAIN=0.20`（对 `beat_amp` 再乘 0.2），光源漂移 10/6px → 4/2.5px，光束 sway `* 1.35` → `* 0.45`，浮尘横漂 `8.5t` → `3.5t`。F35 样片帧间最大灰度差从 0.0212 降到 0.0041，呼吸感仍在但不晃眼。
 
 改了 `breath_scene4.py` 后**必须** `python3 run_mv.py full --force`：默认会复用缓存的 `clips_v4/Fxx.mp4`，不加 `--force` 出片完全不变。
+
+## 后半段"没动画"的正确补法：不要强抠细碎前景叶（2026-12-29）
+
+症状：F01/F02 云、鸟、植物、头发动得明显；F03–F40 大多数只有 0–2 个 L2 元素，看起来静止。
+错误尝试：用 SAM2.1 tiny 按框批量抠前景叶片、窗帘、落叶、发丝 → 大量空 mask，且误抠人物衣服/鞋/墙面，比不动更危险。
+正确做法（F01/F02 真正起效且零畸变的手段）：
+
+1. **天空云**：`type=cloud` 用颜色分割而非 SAM。已把 `breath_scene2.build_clouds` 的 ymax/xmin/vmin/smax 参数化（默认不变，保证 F01/F02 一致），可按帧放宽以抠出黄昏/低位云。**必须目视检查高亮图**：若整片天空连成一块，漂移会露馅，要撤掉该帧云；只保留轮廓清晰的帧（当前 F12/F31/F32/F39）。
+2. **L3 光效增强**：`motes` 40–48 → 58–64（`motes_gain>=1.18`）、`light_spots.strength` ×1.45、`drift_x/y` ×1.20；有光源帧加/强 `light_beams`；夜景城市帧加 `window_lights`（随机明灭，只改亮度不动几何）。防眩晕的全局增益保持不变（`ZOOM_GAIN=0.30`、`PAN_GAIN=0.25`、`BEAT_GAIN=0.20`）。
+3. **程序化雨滴 / 涟漪**：`breath_scene4.py` 支持 anchors `rain: 1.0`（F17 玻璃雨滴下滑）与 `ripple: [x, y]`（F37 积水同心波纹），不改任何原图像素。
+4. **现有元素摆幅提到 F02 级**：`deg` ×1.45、`sway_x` ×1.8、`sway_y` ×1.6（hair 上限 1.5°/1.8px，fabric 上限 2.0°/3.2px），比原来 0.7–1.2°/0.6–1.2px 明显得多，仍不扯动五官。
+5. **验收标准**：单镜平均帧差应接近 F01（0.00143）/ F02（0.00170）水平；`qa_layers.py` 仍须 `pass=40 warn=0 fail=0`。改完锚点或渲染引擎后一律 `run_mv.py full --force`。
