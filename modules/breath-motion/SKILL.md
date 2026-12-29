@@ -105,13 +105,13 @@ python3 run_mv.py editor                # 生成手机端歌词时间轴编辑�
 | `references/lyrics_editor.md` | 手机歌词编辑器设计规格与数据契约 |
 | `references/pitfalls.md` | 已修 bug 与预防清单（畸变/滑动/SAM3 结论/手机 UX） |
 | `references/breath_spec.md` | 原版呼吸感动效详细规范 |
-| `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 69 行歌词 / 节拍特征） |
+| `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 77 行歌词 / 节拍特征） |
 | `data/` | 最终歌词与镜头排程快照，保证空环境也能重建编辑器 |
 | `project_state.json` | 最近一次同步的工程状态快照 |
 
 ## 内置案例：《水泥季节 / Concrete Season》
 
-40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54，署名「北杭 / Maxwell」）。最终状态：16 张重画 + 24 张原图、F39/F40 对调以夜晚繁华街道收尾、分层 v6 质检 `pass=40, warn=0, fail=0`、69 行校准歌词、全曲与副歌短版已合成。
+40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54，署名「北杭 / Maxwell」）。最终状态：16 张重画 + 24 张原图、F39/F40 对调以夜晚繁华街道收尾、分层 v6 质检 `pass=40, warn=0, fail=0`、77 行校准歌词、全曲与副歌短版已合成。
 
 复现或继续迭代时，把交接包解压到项目目录（如 `/workspace/concrete-season`），设置 `MV_PROJECT` 指向它，然后直接运行 `run_mv.py`。案例参数在 `presets/concrete-season/`；新项目复制该目录为 `presets/<你的项目>/`，按目标风格实测替换抠像与光带参数，**不要照抄坐标**。
 

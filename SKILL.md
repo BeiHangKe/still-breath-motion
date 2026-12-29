@@ -59,7 +59,7 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 4. **光与质检**：双频光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧验收，有 FAIL 不渲染（`pass=40, warn=0, fail=0`）。
 
 ### ④ 歌词时间轴与字幕
-- 编辑器是**自包含单文件 HTML**（内嵌 MP3、波形峰值、歌词数据），手机可直接打开、离线可用；默认使用 `data/rows_final.json` 的 69 行校准歌词。
+- 编辑器是**自包含单文件 HTML**（内嵌 MP3、波形峰值、歌词数据），手机可直接打开、离线可用；默认使用 `data/rows_final.json` 的 77 行校准歌词。
 - 设计规格与用户锁定偏好见 `references/lyrics_editor.md`：顶栏时间 / 模式 / 复制 JSON 固定布局；刻度条定位播放头、空白处左右滑平移视野；金色接缝改两句分界；三行模式禁重叠、单行可覆盖加轨。
 - 外置常驻按钮：**拆分**（按 句号→叹号→问号→破折号→省略号→分号→逗号→顿号 优先级，直接替换原句，按字数分配时间，英文同步切）、**合并**（仅相邻块可选，点 ✓ 完成）、**复制**（复制完全一致的一条接在后边）、**↶ 撤销 / ↷ 重做**（最多 80 步）。
 - 编辑卡只保留「从头听 / i←当前 / o←当前 / 切开 / 删除本行」，不要「＋ 新行」（曾因空间判断逻辑被用户要求删除）。
@@ -94,13 +94,13 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 | `references/lyrics_editor.md` | 环节④：编辑器 UX 设计规格与数据契约 |
 | `references/pitfalls.md` | 已修 bug 与预防清单（畸变 / 滑动 / SAM3 结论 / 手机 UX） |
 | `references/breath_spec.md` / `references/method.md` / `references/legacy_handoff.md` | 动效规范、通用方法论、早期交接记录 |
-| `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 69 行歌词 / 节拍特征） |
+| `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 77 行歌词 / 节拍特征） |
 | `data/` | 最终歌词与镜头排程快照，保证空环境也能重建编辑器 |
 | `project_state.json` | 最近一次同步的工程状态快照 |
 
 ## 内置案例、安装与同步
 
-**《水泥季节 / Concrete Season》**：40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54）。最终状态：16 张重画 + 24 张原图、F39/F40 对调、分层 v6 质检 `pass=40, warn=0, fail=0`、69 行校准歌词。复现时把交接包解压到项目目录，设 `MV_PROJECT` 指向它；案例参数在 `presets/concrete-season/`，新项目复制为 `presets/<你的项目>/` 后按实际画面实测替换，**不要照抄坐标**。
+**《水泥季节 / Concrete Season》**：40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54）。最终状态：16 张重画 + 24 张原图、F39/F40 对调、分层 v6 质检 `pass=40, warn=0, fail=0`、77 行校准歌词。复现时把交接包解压到项目目录，设 `MV_PROJECT` 指向它；案例参数在 `presets/concrete-season/`，新项目复制为 `presets/<你的项目>/` 后按实际画面实测替换，**不要照抄坐标**。
 
 - **上传到其他 AI**：把本目录（不含 `.git`）打包为 zip，根 `SKILL.md` 即技能入口。
 - **WorkBuddy / CodeBuddy 安装**：`python3 mv_sync.py install` → `~/.codebuddy/skills/still-breath-motion`（目录名沿用历史仓库名以保证已绑定兼容，技能显示名是「MV 制作工作流」）。

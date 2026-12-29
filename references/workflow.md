@@ -74,8 +74,8 @@ layer_manifest.json     分层清单与运动参数
 ## 6. 歌词时间轴编辑器
 
 设计规格与验收口径见 `references/lyrics_editor.md`。要点：
-- 用户通过手机编辑并**复制 JSON 回传**，收到后写入 `handoff/audio/rows.json` 与本技能 `scripts/data/rows_final.json`，再重渲。
-- 当前最终版为 **69 行**（2026-12-29 用户校准）。
+- 用户通过手机编辑并**复制 JSON 回传**，收到后写入 `handoff/audio/rows.json` 与本技能 `data/rows_final.json`，再重渲。
+- 当前最终版为 **77 行**（2026-12-29 用户校准）。
 - 编辑器生成命令 `python3 run_mv.py editor`，生成项目根下 `歌词时间轴编辑器.html`，自包含单文件。
 
 ## 7. 全曲合片（`render_full.py`）

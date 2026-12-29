@@ -1,11 +1,11 @@
 # 案例交接说明：《水泥季节》剪纸风 MV（2026-12-29 最终版）
 
 > 本文是「静帧呼吸感动效」技能的**案例记录**。以下路径以原完整交接包解压后的项目目录（如 `水泥季节/`）为准；通用方法与 v6 主流程见技能根目录 `SKILL.md`、`references/workflow.md`、`references/pitfalls.md`。
-> 本目录 `breath_anchors.json` / `shots.json` / `rows.json` / `features.json` 已更新为**最终 40 帧 / 40 镜 / 69 行歌词**版本；文中第 7–9 节的历史坐标与早期试跑记录仅作方法参考。
+> 本目录 `breath_anchors.json` / `shots.json` / `rows.json` / `features.json` 已更新为**最终 40 帧 / 40 镜 / 77 行歌词**版本；文中第 7–9 节的历史坐标与早期试跑记录仅作方法参考。
 
 ## 1. 一句话现状
 
-40 张最终静帧（16 张重画 + 24 张原图，F39/F40 对调以夜晚繁华街道收尾）、母带、40 镜排程、69 行歌词均已定稿；**v6 互斥分层全 40 帧质检 `pass=40, warn=0, fail=0`**，全曲 1080×1920 MP4 与副歌短版已合成，手机端歌词时间轴编辑器已交付。后续改动请走 `run_mv.py layers / qa / full / editor`。
+40 张最终静帧（16 张重画 + 24 张原图，F39/F40 对调以夜晚繁华街道收尾）、母带、40 镜排程、77 行歌词均已定稿；**v6 互斥分层全 40 帧质检 `pass=40, warn=0, fail=0`**，全曲 1080×1920 MP4 与副歌短版已合成，手机端歌词时间轴编辑器已交付。后续改动请走 `run_mv.py layers / qa / full / editor`。
 
 ## 2. 这套方法是什么（以及为什么这样做）
 
@@ -38,7 +38,7 @@
 ├── layers/                  # v6 互斥分层 L0/L1/L2/L3 + qa_report.json
 ├── breath_scene4.py         # ★ v6 分层渲染引擎（BG_PARALLAX=0）
 ├── build_layers.py / qa_layers.py / render_full.py
-├── 歌词时间轴编辑器.html     # 手机端自包含歌词编辑器（69 行最终歌词）
+├── 歌词时间轴编辑器.html     # 手机端自包含歌词编辑器（77 行最终歌词）
 ├── 最终版展示.html           # 40 帧选图展示与替换前后对照
 ├── samples/                 # 早期单帧样片：F01 / F02 / F09（720×1280，5 秒）
 └── handoff/                 # 原始资源包
@@ -137,10 +137,10 @@ python3 breath_scene2.py --still handoff/assets/stills/F03.jpg \
 
 ## 10. 当前待办（2026-12-29）
 
-1. 用户已在歌词编辑器中校准出 **69 行最终歌词**，现有全曲 MP4 仍是上一版 70 行字幕；下一步按最终 `handoff/audio/rows.json` 重渲全曲与副歌短版：`python3 run_mv.py qa && python3 run_mv.py full`。
+1. 用户已在歌词编辑器中校准出 **77 行最终歌词**，现有全曲 MP4 仍是上一版 70 行字幕；下一步按最终 `handoff/audio/rows.json` 重渲全曲与副歌短版：`python3 run_mv.py qa && python3 run_mv.py full`。
 2. `shots.json` 的 `fx` 只是旧渲染器提示，**是否真有元素以静帧画面为准**；室内/车内一律不摆头发与衣摆，户外才微摆。
 3. 禁止批量风格化替换静帧：最终选图固定为 16 张重画 + 24 张原图。
 
 ## 11. 给下一个 AI 的开场提示词（可直接粘贴）
 
-> 你是《水泥季节》MV 的动效工程师。先读技能根目录 `SKILL.md`、`references/workflow.md`、`references/pitfalls.md`，再运行 `python3 run_mv.py anchor` 和 `python3 run_mv.py qa` 确认工程状态。当前 40 帧 v6 互斥分层已通过质检（pass=40, warn=0, fail=0），最终歌词 69 行已同步，待按最终时间轴重渲全曲与副歌短版。严格遵守：L1/L2 零重叠、`BG_PARALLAX=0`、元素只做统一相似变换下的刚体微动、室内头发不动、片头静止、夜晚繁华街道收尾。
+> 你是《水泥季节》MV 的动效工程师。先读技能根目录 `SKILL.md`、`references/workflow.md`、`references/pitfalls.md`，再运行 `python3 run_mv.py anchor` 和 `python3 run_mv.py qa` 确认工程状态。当前 40 帧 v6 互斥分层已通过质检（pass=40, warn=0, fail=0），最终歌词 77 行已同步，待按最终时间轴重渲全曲与副歌短版。严格遵守：L1/L2 零重叠、`BG_PARALLAX=0`、元素只做统一相似变换下的刚体微动、室内头发不动、片头静止、夜晚繁华街道收尾。
