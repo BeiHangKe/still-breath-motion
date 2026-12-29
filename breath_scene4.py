@@ -22,14 +22,17 @@ from breath_pipeline import FF, rz, screen_patch, dot, GLOW_WARM, GLOW_SMOKE
 
 LAYERS = os.path.join(ROOT, 'layers')
 W, H = 720, 1280
-MOTION_GAIN = 1.00     # 可动元素摆幅倍率
+MOTION_GAIN = 1.25     # 可动元素摆幅倍率
+LIMB_GAIN = 1.00       # 悬空肢体整块微摆倍率（腿与鞋一体，柔和不过摆）
 LIGHT_GAIN = 1.00      # 光斑/光束强度倍率
 DRIFT_GAIN = 0.55      # 光斑漂移倍率
 MOTE_GAIN = 0.80       # 浮尘密度倍率
 BG_PARALLAX = 0.0      # 背景与人物严格同步，杜绝木板/墙面等静止结构相对滑动
 BEAT_GAIN = 0.20       # 鼓点整帧脉冲压到极轻，避免一跳一跳的眩晕感
-ZOOM_GAIN = 0.30       # 镜头推拉幅度倍率
+ZOOM_GAIN = 0.55       # 镜头慢推拉幅度倍率
 PAN_GAIN = 0.25        # 镜头摇移幅度倍率
+BREATH_GAIN = 0.016    # 随音乐双向缩放呼吸半幅（约 ±1.1%~1.8%，平滑不晃眼）
+BREATH_BEATS = 8.0     # 每 8 拍完成一次「吸—呼」，与乐句同频
 
 
 def load_rgba(path):
@@ -70,7 +73,8 @@ def load_layers(frame, anchors):
         rr = rgb[y0:y1, x0:x1]
         el2 = dict(el)
         if el.get('type') != 'cloud':
-            for k, g in (('deg', MOTION_GAIN), ('sway_x', MOTION_GAIN), ('sway_y', MOTION_GAIN)):
+            g = LIMB_GAIN if el.get('type') == 'limb' else MOTION_GAIN
+            for k in ('deg', 'sway_x', 'sway_y'):
                 if k in el2:
                     el2[k] = round(el2[k] * g, 3)
         sprites.append(dict(el=el2, name=el['name'], alpha=aa, premult=rr * aa[:, :, None],
@@ -92,6 +96,13 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
     cam['z1'] = 1.0 + (cam['z1'] - 1.0) * ZOOM_GAIN
     cam['c0'] = [0.5 + (cam['c0'][0] - 0.5) * PAN_GAIN, 0.5 + (cam['c0'][1] - 0.5) * PAN_GAIN]
     cam['c1'] = [0.5 + (cam['c1'][0] - 0.5) * PAN_GAIN, 0.5 + (cam['c1'][1] - 0.5) * PAN_GAIN]
+    # 随音乐乐句的平滑双向缩放：全局绝对时间相位保证跨镜连续，不产生切换跳变
+    bpm = float(cam.get('bpm') or 86.54)
+    breath_period = 60.0 / bpm * BREATH_BEATS
+    zg = float(B.arrangement_at(cam.get('abs_t0', 0.0) + dur * 0.5)[1])
+    energy = float(cam.get('energy', 0.5))
+    breath_amp = BREATH_GAIN * (0.72 + 0.45 * min(1.0, energy / 0.75)) * (0.55 + 0.45 * zg)
+    still_after = float(cam.get('still_after', 1e9))
 
     rng = np.random.default_rng(anchors.get('seed', 32))
     grain = rng.uniform(1 - 0.05 * anchors.get('grain', 1.0),
@@ -189,6 +200,12 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
                     1 - scene[y, int(W * bx0):int(W * bx1)]) * (1 - np.array([0.96, 0.64, 0.38], np.float32) * w)
 
         z, cx, cy, env = B.camera_at(t, dur, cam, W, H)
+        # 平滑音乐呼吸（放大—缩小）：片头 8.4s 与片尾署名卡完全静止，两端渐入渐出
+        abs_t = cam.get('abs_t0', 0.0) + t
+        fin = min(1.0, max(0.0, (abs_t - B.MUSIC_START) / 1.0))
+        fout = min(1.0, max(0.0, (still_after - abs_t) / 2.0))
+        fade = (fin * fin * (3 - 2 * fin)) * (fout * fout * (3 - 2 * fout))
+        z *= 1.0 + breath_amp * math.sin(2 * math.pi * (abs_t - B.MUSIC_START) / breath_period) * fade
 
         # L3a 原图光源高光层：独立缓慢漂移 + 呼吸（只提亮）
         ldx = 4 * math.sin(2 * math.pi * t / 6.8 + 0.3)

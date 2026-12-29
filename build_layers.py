@@ -113,6 +113,21 @@ def build_one(frame):
                                 np.ones((9, 9), np.uint8))
     sm_solid = _largest_cc(sm_solid).astype(bool)
 
+    # 肢体元素（如高楼悬空腿）：整块从人物主体让渡给 L2，腿与鞋作为一体微摆，
+    # 避免只抠到鞋导致「光鞋子动、腿不动」的断裂感；L1/L2 仍严格互斥。
+    limb_mask = np.zeros((H, W), np.float32)
+    for sp in sprites:
+        if sp['el'].get('type') != 'limb':
+            continue
+        a = sp['alpha']
+        x0, y0 = sp['sx0'], sp['sy0']
+        ah, aw = a.shape
+        limb_mask[y0:y0 + ah, x0:x0 + aw] = np.maximum(
+            limb_mask[y0:y0 + ah, x0:x0 + aw], a)
+    if limb_mask.max() > 0.5:
+        sm_solid = (sm_solid & (limb_mask <= 0.5)).astype(np.uint8)
+        sm_solid = _largest_cc(sm_solid).astype(bool)
+
     # QA-1：剔除误含人物主体（脸/头/身体）的可动元素，避免摆动时牵动五官
     valid, dropped = [], []
     drop_mask = np.zeros((H, W), np.float32)
@@ -124,14 +139,17 @@ def build_one(frame):
         tot = int(ab.sum())
         ratio = float((ab & sm_loc).sum()) / max(1, tot)
         name = sp['el']['name']
-        if tot < 30 or (sp['el'].get('type') in ('hair', 'fabric', 'foliage', 'cloud', 'bird')
+        is_limb = sp['el'].get('type') == 'limb'
+        if tot < 30 or (not is_limb
+                        and sp['el'].get('type') in ('hair', 'fabric', 'foliage', 'cloud', 'bird')
                         and ratio > 0.45):
             dropped.append(f'{name}({ratio:.2f})')
             drop_mask[y0:y0 + ah, x0:x0 + aw] = np.maximum(
                 drop_mask[y0:y0 + ah, x0:x0 + aw], a)
             continue
         # QA-2：保留元素严格扣除人物主体，L1 与 L2 零重叠
-        sp['alpha'] = a * (~sm_loc).astype(np.float32)
+        if not is_limb:
+            sp['alpha'] = a * (~sm_loc).astype(np.float32)
         if float((sp['alpha'] > 0.05).sum()) < 20:
             dropped.append(f'{name}(empty)')
             continue

@@ -2066,7 +2066,7 @@
   "elements": [
    {
     "name": "legSwing",
-    "type": "fabric",
+    "type": "limb",
     "box_px": [
      300,
      790,
@@ -2074,15 +2074,16 @@
      1150
     ],
     "pivot_px": [
-     360,
-     810
+     350,
+     725
     ],
-    "deg": 1.96,
-    "period": 3.8,
+    "deg": 1.55,
+    "period": 4.0,
     "phase": 0.7,
-    "sway_x": 2.7,
-    "sway_y": 0.8,
-    "keep": "all"
+    "sway_x": 1.6,
+    "sway_y": 0.4,
+    "keep": "all",
+    "variant": 0
    }
   ],
   "wind": 1.0,
