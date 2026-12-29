@@ -14,7 +14,7 @@ description: MV 制作工作流的环节③子模块，也可独立使用：把�
 1. **互斥分层**：`L0_background`（干净背景）/ `L1_subject`（人物主体，严格静止）/ `L2_motion_<name>`（原图真实存在的可动元素 sprite）/ `L3_light`（光源高光）。**L1 与 L2 零重叠**，背景 `BG_PARALLAX = 0`。
 2. **整幅相似变换镜头**：缩放 + 平移用同一个矩阵作用于全画面，可叠音乐鼓点脉冲；直线永远直，零畸变。
 3. **原图元素刚体运动**：先抠出、擦净原位、再以刚体平移 / 绕固定端小角度旋转 / 等比缩放贴回新位；统一相似变换，禁止拉伸压缩。
-4. **光与氛围呼吸 + 自动化质检**：双频光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧检查互斥、重建误差、头脸保护区与零视差。
+4. **场景内分层自发光 + 自动化质检**：`build_lights.py` 提取发光核与受人物遮挡的光晕，随音乐节拍错相呼吸；辅以弱光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧检查互斥、重建误差、头脸保护区与零视差，并目视全 L2 叠加图确认无墙/脸误动。
 
 风格（剪纸、扁平几何、水彩、厚涂、像素等）**只是参数预设**：决定抠像规则、光带强度、纸纹与运动幅度。《水泥季节》是内置完整案例，不是本技能的边界。
 
@@ -57,6 +57,7 @@ python3 breath_scene2.py --still your.png --anchors anchors.json \
 # 统一入口：自动定位项目目录、同步技能脚本到项目、执行
 python3 run_mv.py locate                # 确认项目目录（或设 MV_PROJECT）
 python3 run_mv.py layers                # 构建 L0/L1/L2/L3 互斥分层（可加 --frames F03）
+python3 build_lights.py                 # 场景内部分层自发光源（L3_self_core/halo + light_sources.json）
 python3 run_mv.py qa                    # 全 40 帧质检 → layers/qa_report.json
 python3 run_mv.py check                 # 渲染前场景自检（可加 --frames F03）
 python3 run_mv.py full                  # 分层渲染 + 叠化 + 三行双语字幕 + 母带 → 全曲/短版

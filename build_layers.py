@@ -24,26 +24,28 @@ ANCHORS = json.load(open(os.path.join(ROOT, 'breath_anchors.json')))
 W, H = 720, 1280
 
 # 人物主体框（720x1280），None 表示该帧无人物主体
+# 逐帧带坐标网格目视重标（720x1280），必须完整包住头脸与身体且不含大片墙面。
+# 旧框多处偏到路灯/门框/地面，导致人脸未被 L1 静止层保护而被 L2 误抠撕裂。
 SUBJECT_BOX = {
- 'F01': None, 'F02': [380, 460, 510, 780], 'F03': None,
- 'F04': [180, 400, 370, 1280], 'F05': [360, 430, 610, 1020],
- 'F06': [180, 420, 540, 1120], 'F07': [530, 380, 720, 1140],
- 'F08': None, 'F09': [95, 235, 425, 1180],
- 'F10': [575, 590, 690, 910], 'F11': [140, 0, 500, 720],
- 'F12': [320, 470, 490, 1100], 'F13': [270, 230, 640, 1280],
- 'F14': None, 'F15': [400, 460, 570, 1040],
- 'F16': [130, 480, 300, 1170], 'F17': None,
- 'F18': None, 'F19': [320, 580, 570, 1180],
- 'F20': [430, 480, 580, 980], 'F21': [500, 280, 720, 1280],
- 'F22': [160, 220, 480, 1120], 'F23': [10, 170, 330, 1280],
- 'F24': [300, 280, 640, 1120], 'F25': [330, 440, 500, 1020],
- 'F26': [180, 410, 470, 1070], 'F27': [280, 360, 540, 1100],
- 'F28': [200, 290, 510, 1280], 'F29': None, 'F30': None,
- 'F31': None, 'F32': [260, 480, 490, 1100],
- 'F33': [35, 430, 285, 1280], 'F34': [360, 230, 580, 1100],
- 'F35': [175, 700, 440, 1280], 'F36': None, 'F37': None,
- 'F38': [280, 460, 590, 1180], 'F39': None,
- 'F40': [400, 740, 530, 1230],
+ 'F01': None, 'F02': [225, 355, 295, 515], 'F03': None,
+ 'F04': [165, 225, 345, 710], 'F05': [25, 385, 220, 745],
+ 'F06': [230, 365, 375, 745], 'F07': [145, 325, 315, 745],
+ 'F08': None, 'F09': [55, 205, 235, 1150],
+ 'F10': [235, 315, 315, 555], 'F11': [140, 0, 370, 450],
+ 'F12': [265, 285, 375, 585], 'F13': [125, 275, 325, 1280],
+ 'F14': None, 'F15': [185, 285, 305, 615],
+ 'F16': [285, 285, 395, 595], 'F17': None,
+ 'F18': [105, 225, 345, 670], 'F19': [215, 245, 325, 525],
+ 'F20': [215, 235, 305, 515], 'F21': [25, 325, 185, 1280],
+ 'F22': [85, 265, 255, 585], 'F23': [135, 135, 285, 685],
+ 'F24': [135, 165, 315, 575], 'F25': [25, 225, 115, 555],
+ 'F26': [255, 250, 365, 555], 'F27': [215, 145, 345, 555],
+ 'F28': [125, 105, 335, 665], 'F29': None, 'F30': None,
+ 'F31': None, 'F32': [265, 315, 385, 595],
+ 'F33': [20, 105, 155, 1280], 'F34': [125, 85, 255, 595],
+ 'F35': [145, 215, 275, 595], 'F36': None, 'F37': None,
+ 'F38': [125, 255, 315, 605], 'F39': None,
+ 'F40': [285, 485, 365, 665],
 }
 
 
@@ -99,6 +101,39 @@ def _largest_cc(m):
     return (lab == (1 + np.argmax(stats[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
 
 
+def sanitize_sprite(alpha_full, rgb, el):
+    """按元素类型清洗蒙版：剔除误框的灰墙/石柱与过大的连续色块（红布/红墙），只留真实可动物体。
+    人脸与身体由重标后的 SUBJECT_BOX + QA-1 严格互斥保护，不再用宽泛肤色阈值误杀暖色秋叶。"""
+    typ = el.get('type')
+    if typ in ('limb', 'cloud'):
+        return alpha_full
+    hsv = cv2.cvtColor((rgb * 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
+    Hh, S, V = cv2.split(hsv)
+    keep = np.ones(alpha_full.shape, bool)
+    if typ == 'foliage':
+        # 绿叶或暖色秋叶；剔除灰白墙/石阶等低饱和静态结构
+        green = (Hh >= 26) & (Hh <= 100) & (S > 32) & (V > 35)
+        autumn = (Hh >= 3) & (Hh <= 38) & (S > 75) & (V > 75)
+        keep = green | autumn
+    elif typ == 'fabric':
+        # 纸片/布幔：排除过暗墙体与高饱和红布
+        keep = (V > 110) & (S < 150)
+    elif typ == 'hair':
+        keep = (V < 200) & (S > 25)
+
+    m = ((alpha_full > 0.08) & keep).astype(np.uint8)
+    # 连通域级清理：过大的连续块几乎必为墙面/红布/石柱，而非单片叶、纸或鸟
+    lim = {'foliage': 6000, 'bird': 1600, 'fabric': 9000, 'hair': 3000}.get(typ, 1 << 30)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(m, 8)
+    out = np.zeros_like(alpha_full, np.float32)
+    for k in range(1, n):
+        area = int(stats[k, cv2.CC_STAT_AREA])
+        if area < 25 or area > lim:
+            continue
+        out[lab == k] = alpha_full[lab == k]
+    return out
+
+
 def build_one(frame):
     """三层严格互斥：L0 背景 / L1 人物 / L2 可动元素，杜绝重影与静止结构位移。"""
     still = B.still_path(frame) if hasattr(B, 'still_path') else glob.glob(
@@ -128,6 +163,16 @@ def build_one(frame):
         sm_solid = (sm_solid & (limb_mask <= 0.5)).astype(np.uint8)
         sm_solid = _largest_cc(sm_solid).astype(bool)
 
+    # 先按元素类型清洗误框的墙面/石柱/红布/肤色，再与人物主体严格互斥
+    for sp in sprites:
+        a = sp['alpha']
+        x0, y0 = sp['sx0'], sp['sy0']
+        ah, aw = a.shape
+        full = np.zeros((H, W), np.float32)
+        full[y0:y0 + ah, x0:x0 + aw] = a
+        full = sanitize_sprite(full, src, sp['el'])
+        sp['alpha'] = full[y0:y0 + ah, x0:x0 + aw]
+
     # QA-1：剔除误含人物主体（脸/头/身体）的可动元素，避免摆动时牵动五官
     valid, dropped = [], []
     drop_mask = np.zeros((H, W), np.float32)
@@ -140,9 +185,10 @@ def build_one(frame):
         ratio = float((ab & sm_loc).sum()) / max(1, tot)
         name = sp['el']['name']
         is_limb = sp['el'].get('type') == 'limb'
+        lim_overlap = 0.05 if sp['el'].get('type') == 'hair' else 0.18
         if tot < 30 or (not is_limb
                         and sp['el'].get('type') in ('hair', 'fabric', 'foliage', 'cloud', 'bird')
-                        and ratio > 0.45):
+                        and ratio > lim_overlap):
             dropped.append(f'{name}({ratio:.2f})')
             drop_mask[y0:y0 + ah, x0:x0 + aw] = np.maximum(
                 drop_mask[y0:y0 + ah, x0:x0 + aw], a)

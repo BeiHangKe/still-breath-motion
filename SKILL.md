@@ -15,7 +15,7 @@ description: 从静帧素材到完整成片的 MV 制作完整工作流：选帧
 |---|---|---|
 | ① 素材与风格 | 选帧定稿、重画替换、统一画风与人物一致性；输出逐帧对比展示页 | `最终版展示.html`、`references/workflow.md` §1 |
 | ② 镜头语义排程 | 按歌词含义把静帧排到对应时间点（如 teacher → 教室、board up windows → 钉木板），定叠化与缩放 | `handoff/audio/shots.json`、`references/workflow.md` §2 |
-| ③ 静帧呼吸感动效 | L0–L3 互斥分层、整幅相似变换镜头、原图元素刚体微动、光斑光束浮尘、全帧质检 | [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)、`run_mv.py layers/qa/check` |
+| ③ 静帧呼吸感动效 | 逐帧盘点可动元素、L0–L3 互斥分层、整幅相似变换与随音乐呼吸镜头、原图元素刚体微动、**场景内部分层自发光**（随节拍明暗）、浮尘与全帧质检 | [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)、[`references/element_audit.md`](references/element_audit.md)、`run_mv.py layers/qa/check` |
 | ④ 歌词时间轴与字幕 | 生成手机端自包含 HTML 编辑器，波形 + 刻度定位 + 标点优先级拆分 / 多选合并 / 复制 / 撤销重做，导出最终 JSON | `make_mobile_timeline.py`、`references/lyrics_editor.md` |
 | ⑤ 全曲合片与质检 | 分层序列 → 0.32s 叠化 → 1080×1920 + 三行双语字幕 + 母带，输出全曲与副歌短版 | `render_full.py`、`run_mv.py full` |
 
@@ -56,7 +56,7 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 1. **互斥分层**：`L0_background` / `L1_subject`（严格静止）/ `L2_motion_<name>`（原图真实存在的可动元素）/ `L3_light`，**L1 与 L2 零重叠**，`BG_PARALLAX = 0`；
 2. **整幅相似变换镜头**：缩放 + 平移同一矩阵作用于全画面，直线永远直；
 3. **元素刚体微动**：先抠出、擦净原位，再等比贴回；室内/车内头发衣摆不动，户外才给头发/树叶/纸张/悬空下垂腿 0.8–1.1° 长周期错相微摆；
-4. **光与质检**：双频光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧验收，有 FAIL 不渲染（`pass=40, warn=0, fail=0`）。
+4. **场景内光影与质检**：先用 `build_lights.py` 提取真实发光核与受人物遮挡的光晕，按节拍错相呼吸自发光，再叠加弱光斑、体积光束、三层浮尘与锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧验收，有 FAIL 不渲染（`pass=40, warn=0, fail=0`），并目视全 L2 叠加图确认无墙体/人脸误动。
 
 ### ④ 歌词时间轴与字幕
 - 编辑器是**自包含单文件 HTML**（内嵌 MP3、波形峰值、歌词数据），手机可直接打开、离线可用；默认使用 `data/rows_final.json` 的 77 行校准歌词。
@@ -87,7 +87,8 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 | `modules/breath-motion/SKILL.md` | 环节③「静帧呼吸感动效」完整技术规范（可独立使用） |
 | `run_mv.py` | ★ 统一入口：locate / sync / layers / qa / check / full / editor / anchor |
 | `mv_sync.py` | 安装到全局技能目录 + GitHub 同步技能与工程文本 |
-| `build_layers.py` / `breath_scene4.py` / `render_full.py` / `qa_layers.py` | 环节③⑤：互斥分层、分层渲染引擎 v6、全曲合片、全帧质检 |
+| `build_layers.py` / `build_lights.py` / `breath_scene4.py` / `render_full.py` / `qa_layers.py` | 环节③⑤：互斥分层与蒙版清洗、场景内自发光源、分层渲染引擎、全曲合片、全帧质检 |
+| `references/element_audit.md` | ★ 全 40 帧可动元素盘点清单与「先盘点后分层」流程 |
 | `breath_scene2.py` / `check_scene.py` / `breath_pipeline.py` | v3 快速样片管线、渲染前自检、公共工具 |
 | `make_mobile_timeline.py` | 环节④：手机歌词时间轴编辑器生成器 |
 | `references/workflow.md` | 完整工作流、工程布局、用户锁定偏好 |

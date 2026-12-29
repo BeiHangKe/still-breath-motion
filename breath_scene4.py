@@ -12,7 +12,7 @@
 不新增物体，不使用逐像素位移场；全部运动均为各层刚体/相似变换。
 用法与 breath_scene2.render_scene 完全一致，render_full.py 直接切换导入即可。
 """
-import cv2, glob, json, math, os, subprocess, sys, time
+import bisect, cv2, glob, json, math, os, subprocess, sys, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -24,7 +24,7 @@ LAYERS = os.path.join(ROOT, 'layers')
 W, H = 720, 1280
 MOTION_GAIN = 1.25     # 可动元素摆幅倍率
 LIMB_GAIN = 1.00       # 悬空肢体整块微摆倍率（腿与鞋一体，柔和不过摆）
-LIGHT_GAIN = 1.12      # 光斑/光束强度倍率
+LIGHT_GAIN = 0.72      # 全局光斑强度压低，主光改由场景内部分层自发光驱动
 DRIFT_GAIN = 0.70      # 光斑漂移倍率
 MOTE_GAIN = 1.05       # 浮尘密度倍率
 BG_PARALLAX = 0.0      # 背景与人物严格同步，杜绝木板/墙面等静止结构相对滑动
@@ -33,6 +33,22 @@ ZOOM_GAIN = 0.55       # 镜头慢推拉幅度倍率
 PAN_GAIN = 0.25        # 镜头摇移幅度倍率
 BREATH_GAIN = 0.016    # 随音乐双向缩放呼吸半幅（约 ±1.1%~1.8%，平滑不晃眼）
 BREATH_BEATS = 8.0     # 每 8 拍完成一次「吸—呼」，与乐句同频
+SELF_GLOW_GAIN = 1.00  # 场景内分层自发光总强度（灯芯/窗格/夕阳等发光体）
+BEAT_GLOW_GAIN = 0.65  # 音乐节拍对自发光的呼吸调制深度
+
+_FEAT = json.load(open(os.path.join(ROOT, 'handoff/features.json')))
+BEAT_TIMES = _FEAT['beat_times']
+
+
+def beat_envelope(abs_t):
+    """以每个节拍为中心的平滑高斯脉冲，用作自发光亮度脉冲（不频闪、不晃眼）。"""
+    i = bisect.bisect_left(BEAT_TIMES, abs_t - 0.45)
+    s = 0.0
+    while i < len(BEAT_TIMES) and BEAT_TIMES[i] < abs_t + 0.45:
+        d = (abs_t - BEAT_TIMES[i]) / 0.135
+        s += math.exp(-0.5 * d * d)
+        i += 1
+    return min(1.0, s)
 
 
 def load_rgba(path):
@@ -56,9 +72,23 @@ def load_layers(frame, anchors):
     subj_a_guard = (subj[1] > 0.05) if subj else np.zeros((H, W), bool)
     light = cv2.cvtColor(cv2.imread(os.path.join(d, 'L3_light.png')),
                          cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+    core_p = os.path.join(d, 'L3_self_core.png')
+    halo_p = os.path.join(d, 'L3_self_halo.png')
+    src_p = os.path.join(LAYERS, 'light_sources.json')
+    self_core = self_halo = self_sources = None
+    if os.path.isfile(core_p) and os.path.isfile(halo_p) and os.path.isfile(src_p):
+        self_core = cv2.cvtColor(cv2.imread(core_p, cv2.IMREAD_UNCHANGED),
+                                 cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
+        self_halo = cv2.cvtColor(cv2.imread(halo_p, cv2.IMREAD_UNCHANGED),
+                                 cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
+        all_src = json.load(open(src_p))
+        self_sources = all_src.get(frame, [])
     sprites = []
     for el in anchors.get('elements', []):
-        sp_im = load_rgba(os.path.join(d, f"L2_motion_{el['name']}.png"))
+        sp_path = os.path.join(d, f"L2_motion_{el['name']}.png")
+        if not os.path.isfile(sp_path):
+            continue
+        sp_im = load_rgba(sp_path)
         if sp_im is None:
             continue
         rgb, a = sp_im
@@ -79,7 +109,8 @@ def load_layers(frame, anchors):
                     el2[k] = round(el2[k] * g, 3)
         sprites.append(dict(el=el2, name=el['name'], alpha=aa, premult=rr * aa[:, :, None],
                             sx0=x0, sy0=y0, mx=float(xs.mean()), my=float(ys.mean())))
-    return dict(bg=bg, subj=subj, light=light, sprites=sprites)
+    return dict(bg=bg, subj=subj, light=light, sprites=sprites,
+                self_core=self_core, self_halo=self_halo, self_sources=self_sources)
 
 
 def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
@@ -90,6 +121,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         # 图层未构建时回退到 v3
         return B.render_scene(still, anchors, out, dur=dur, W=W, H=H, fps=fps, crf=crf)
     bg, subj, light_layer, sprites = L['bg'], L['subj'], L['light'], L['sprites']
+    self_core, self_halo, self_sources = L['self_core'], L['self_halo'], L['self_sources']
     cam = B.build_camera(anchors, dur, W, H)
     cam['beat_amp'] = float(cam.get('beat_amp') or 0.0) * BEAT_GAIN
     cam['z0'] = 1.0 + (cam['z0'] - 1.0) * ZOOM_GAIN
@@ -163,7 +195,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         light_masks.append((g, x0 - pad, y0 - pad))
 
     hp = anchors.get('horizon_glow')
-    glow_gain = anchors.get('glow_gain', 1.0) * 1.25
+    glow_gain = anchors.get('glow_gain', 1.0) * 0.55
     N = int(round(fps * dur))
     cmd = [FF, '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
            '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', str(crf), '-preset', 'medium', out]
@@ -214,7 +246,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         # L3a 原图光源高光层：独立缓慢漂移 + 呼吸（只提亮）
         ldx = 4 * math.sin(2 * math.pi * t / 6.8 + 0.3)
         ldy = 2.5 * math.cos(2 * math.pi * t / 5.5 + 1.1)
-        lw = 0.17 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 4.4 + 0.6))
+        lw = 0.10 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 4.4 + 0.6))
         ll = cv2.warpAffine(light_layer, np.float32([[1, 0, ldx], [0, 1, ldy]]), (W, H),
                             flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         scene[:] = 1 - (1 - scene) * (1 - ll * lw)
@@ -260,6 +292,25 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
                 a = 0.44 * (1 - p) ** 1.15 * min(1.0, p / 0.10)
                 g = rz(GLOW_SMOKE, max(6, int(r * 5.2)))
                 screen_patch(scene, g * 0.95, px - g.shape[1] / 2, py - g.shape[0] / 2, a, W, H)
+
+        # L3s 场景内部分层自发光：只从真实光源（灯芯/窗格/夕阳/霓虹）内部发亮，
+        # 光晕受人物遮挡且随音乐节拍呼吸，不再是整幅贴上去的光斑。
+        if self_sources:
+            be = beat_envelope(abs_t)
+            zg_l = float(B.arrangement_at(abs_t)[1])
+            for s in self_sources:
+                x0, y0, x1, y1 = s['box']
+                pulse = 0.64 + 0.36 * math.sin(2 * math.pi * abs_t / s['period'] + s['phase'])
+                w = (SELF_GLOW_GAIN * s['gain'] * pulse
+                     * (0.70 + BEAT_GLOW_GAIN * be)
+                     * (0.68 + 0.32 * zg_l) * fade)
+                if w < 0.002:
+                    continue
+                reg = scene[y0:y1, x0:x1]
+                c = self_core[y0:y1, x0:x1][:, :, :3] * (w * 1.75)
+                reg[:] = 1 - (1 - reg) * (1 - c)
+                h = self_halo[y0:y1, x0:x1][:, :, :3] * (w * 0.85)
+                reg[:] = 1 - (1 - reg) * (1 - h)
 
         # L2 可动元素层：绕锚点刚体微摆
         for sp in sprites:
