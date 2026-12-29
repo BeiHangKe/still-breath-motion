@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 skill 与工程文本同步到 GitHub 仓库 BeiHangKe/mv-stills，实现跨对话框 / 跨设备更新。
+"""把 skill 与工程文本同步到 GitHub 仓库 BeiHangKe/still-breath-motion，实现跨对话框 / 跨设备更新。
 
-仓库中的 skill 路径：.codebuddy/skills/concrete-season-mv/
-本地 skill 路径：    ~/.codebuddy/skills/concrete-season-mv/
+仓库根目录即技能本体；本地技能路径：~/.codebuddy/skills/still-breath-motion/
 
 用法：
   python3 mv_sync.py status
+  python3 mv_sync.py install        # 把当前目录安装为 WorkBuddy 全局技能
   python3 mv_sync.py push-skill     # 把本地 skill 推到 GitHub（跨设备备份/同步）
   python3 mv_sync.py pull-skill     # 从 GitHub 拉取 skill 覆盖本地（含安装到 ~/.codebuddy/skills）
   python3 mv_sync.py push-project   # 把当前工程文本（脚本/锚点/字幕）推到仓库 concrete-season/
@@ -22,10 +22,10 @@ import subprocess
 import sys
 import tempfile
 
-REPO = 'BeiHangKe/mv-stills'
+REPO = 'BeiHangKe/still-breath-motion'
 SKILL_NAME = 'still-breath-motion'
 LOCAL_SKILL = os.path.expanduser('~/.codebuddy/skills/' + SKILL_NAME)
-REPO_SKILL = '.codebuddy/skills/' + SKILL_NAME
+REPO_SKILL = ''  # 仓库根目录即技能本体
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_TEXT = [
     'breath_anchors.json', 'build_layers.py', 'breath_scene4.py', 'render_full.py',
@@ -102,17 +102,25 @@ def do_install():
 def do_push_skill():
     with tempfile.TemporaryDirectory(prefix='mv_skill_') as tmp:
         clone(tmp)
-        dst = os.path.join(tmp, REPO_SKILL)
-        copy_tree(HERE, dst)
-        push(tmp, 'sync: update concrete-season-mv skill')
+        dst = os.path.join(tmp, REPO_SKILL) if REPO_SKILL else tmp
+        # 逐项覆盖，保留克隆出来的 .git 以便提交
+        for name in os.listdir(HERE):
+            if name in SKILL_IGNORE:
+                continue
+            s, d = os.path.join(HERE, name), os.path.join(dst, name)
+            if os.path.isdir(s):
+                copy_tree(s, d)
+            else:
+                shutil.copy2(s, d)
+        push(tmp, 'sync: update still-breath-motion skill')
 
 
 def do_pull_skill():
     with tempfile.TemporaryDirectory(prefix='mv_skill_') as tmp:
         clone(tmp)
-        src = os.path.join(tmp, REPO_SKILL)
-        if not os.path.isdir(src):
-            raise RuntimeError('仓库中还没有 ' + REPO_SKILL + '，先执行 push-skill')
+        src = os.path.join(tmp, REPO_SKILL) if REPO_SKILL else tmp
+        if not os.path.isfile(os.path.join(src, 'SKILL.md')):
+            raise RuntimeError('仓库中没有 SKILL.md，无法作为技能同步')
         copy_tree(src, LOCAL_SKILL)
         print('[pull] skill 已更新:', LOCAL_SKILL)
 
