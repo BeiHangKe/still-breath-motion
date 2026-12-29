@@ -1,116 +1,109 @@
 ---
-name: 静帧呼吸感动效
-description: 把静态插画、海报、绘本、分镜或 MV 静帧变成零畸变、有局部生命感的视频：互斥分层（L0 背景 / L1 人物 / L2 可动元素 / L3 光效）、整幅相似变换镜头、原图元素刚体微动、光斑光束浮尘呼吸、全 40 帧质检、三行双语字幕全曲合片，以及手机端歌词时间轴编辑器（波形/刻度定位/标点优先级拆分/多选合并/复制/撤销重做）。适配剪纸、扁平、水彩等风格，支持竖版横版，可配音乐也可无音频独立渲染。触发词：静帧呼吸感、呼吸感动效、分层动画、MV 制作、歌词时间轴编辑器、水泥季节、重渲全曲。
+name: MV 制作工作流
+description: 从静帧素材到完整成片的 MV 制作完整工作流：选帧定稿与风格统一、按歌词语义排镜、手机端歌词时间轴编辑器（波形/刻度定位/标点优先级拆分/多选合并/复制/撤销重做）、静帧呼吸感动效（L0–L3 互斥分层、零畸变镜头、光斑光束浮尘、全帧质检）、三行双语字幕与全曲合片。含《水泥季节 / Concrete Season》完整实战案例与全部可执行脚本。触发词：MV、做 MV、MV 制作、歌词字幕编辑器、歌词时间轴、静帧呼吸感、呼吸感动效、分层动画、重渲全曲、水泥季节、Concrete Season。
 ---
 
-# 静帧呼吸感动效（still-breath-motion）
+# MV 制作工作流
 
-把一张静态插画「 gently 唤醒」成镜头，同时**完全不破坏原图构图**：不生成新物体、不改画风、不拉弯硬边、不让静止结构滑动。
+一套从**静帧素材**到**带双语字幕的完整 MV 成片**的可执行工作流，由《水泥季节 / Concrete Season》（40 帧、179.84s、1080×1920）实战打磨而成。
 
-核心由四层构成（v6 互斥分层方案，经过《水泥季节》40 帧全曲实战验证）：
+**范围关系**：本技能顶层是「MV 制作」，包含五个环节；「静帧呼吸感动效」是其中的**环节③**，详细技术规范见 [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)，它也可以单独拆出来给任意插画 / 海报 / 分镜加动效。
 
-1. **互斥分层**：`L0_background`（干净背景）/ `L1_subject`（人物主体，严格静止）/ `L2_motion_<name>`（原图真实存在的可动元素 sprite）/ `L3_light`（光源高光）。**L1 与 L2 零重叠**，背景 `BG_PARALLAX = 0`。
-2. **整幅相似变换镜头**：缩放 + 平移用同一个矩阵作用于全画面，可叠音乐鼓点脉冲；直线永远直，零畸变。
-3. **原图元素刚体运动**：先抠出、擦净原位、再以刚体平移 / 绕固定端小角度旋转 / 等比缩放贴回新位；统一相似变换，禁止拉伸压缩。
-4. **光与氛围呼吸 + 自动化质检**：双频光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧检查互斥、重建误差、头脸保护区与零视差。
+## 五个环节一览
 
-风格（剪纸、扁平几何、水彩、厚涂、像素等）**只是参数预设**：决定抠像规则、光带强度、纸纹与运动幅度。《水泥季节》是内置完整案例，不是本技能的边界。
+| 环节 | 做什么 | 主要工具 / 文档 |
+|---|---|---|
+| ① 素材与风格 | 选帧定稿、重画替换、统一画风与人物一致性；输出逐帧对比展示页 | `最终版展示.html`、`references/workflow.md` §1 |
+| ② 镜头语义排程 | 按歌词含义把静帧排到对应时间点（如 teacher → 教室、board up windows → 钉木板），定叠化与缩放 | `handoff/audio/shots.json`、`references/workflow.md` §2 |
+| ③ 静帧呼吸感动效 | L0–L3 互斥分层、整幅相似变换镜头、原图元素刚体微动、光斑光束浮尘、全帧质检 | [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)、`run_mv.py layers/qa/check` |
+| ④ 歌词时间轴与字幕 | 生成手机端自包含 HTML 编辑器，波形 + 刻度定位 + 标点优先级拆分 / 多选合并 / 复制 / 撤销重做，导出最终 JSON | `make_mobile_timeline.py`、`references/lyrics_editor.md` |
+| ⑤ 全曲合片与质检 | 分层序列 → 0.32s 叠化 → 1080×1920 + 三行双语字幕 + 母带，输出全曲与副歌短版 | `render_full.py`、`run_mv.py full` |
 
 ## 何时使用
 
-- 给插画 / 分镜 / 海报 / MV 静帧加「呼吸感」局部动画，输出单帧样片或全曲视频；
-- 需要真正分层（人物、元素、光效各层独立）并防止头像畸变 / 木板或墙面滑动；
-- 批量渲染帧序列、做全 40 帧质检，或合成为带音频与三行双语字幕的完整 MV；
-- 校准歌词字幕时间轴：生成手机端自包含 HTML 编辑器，波形 + 刻度定位 + 拆分/合并/复制/撤销重做；
-- 排查「建筑拉弯 / 元素脱轨 / 穿模 / 没动 / 抠像脏边 / 分层错位 / 字体遮挡」。
+- 从零或接力制作一支 MV：选图、排镜、做动效、校准歌词、合成全曲；
+- 已有 MV 项目，只想重做其中一环（例如「重新校准歌词时间轴」「按新 JSON 重渲全曲」「重做分层」）；
+- 给单张插画 / 分镜 / 海报加零畸变呼吸感动效（直接用环节③）；
+- 排查「头像拉伸变形」「木板或墙面滑动」「头发不该动却动了」「歌词太长要拆两条」「手机编辑器不好操作」。
 
 ## 快速开始
 
-### 1. 无音乐、无分层，单张图先跑通（v3 快速样片）
-
-新建 `anchors.json`，只写镜头与氛围（不写元素就绝不会凭空生成任何东西）：
-
-```json
-{"camera": {"z0": 1.0, "z1": 1.06, "beat_amp": 0.0},
- "grain": 1.0, "horizon_glow": {"y": 0.42, "strength": 0.08}}
-```
-
 ```bash
-python3 breath_scene2.py --still your.png --anchors anchors.json --out preview.mp4 --dur 5
-python3 check_scene.py --stills . --anchors anchors.json --frames your
+python3 run_mv.py locate       # 定位项目目录（或设 MV_PROJECT）
+python3 run_mv.py layers       # 环节③：构建 L0/L1/L2/L3 互斥分层（可加 --frames F03）
+python3 run_mv.py qa           # 环节③：全 40 帧质检 → layers/qa_report.json
+python3 run_mv.py check        # 环节③：渲染前场景自检
+python3 run_mv.py editor       # 环节④：生成手机端歌词时间轴编辑器.html
+python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双语字幕 + 母带 → 全曲 / 短版
 ```
 
-### 2. 配音乐节拍
+项目定位顺序：`MV_PROJECT` 环境变量 → 当前目录及一级子目录 → `/workspace/concrete-season`。`run_mv.py` 会先把技能里的最新脚本同步到项目目录再执行，所以**改技能即改行为**。
 
-`shots.json` 提供镜头排程（`p`、`t0/t1`、`z`、`c`），`features.json` 提供 `beat_times / rms / bpm / bin_seconds`：
+## 环节要点
 
-```bash
-python3 breath_scene2.py --still your.png --anchors anchors.json \
-  --shots shots.json --features features.json --out preview.mp4 --dur 5
-```
+### ① 素材与风格
+- 只替换用户明确指定的帧，其余一律用原图；不做未经确认的批量风格化（曾批量转换 31 帧后被用户反悔还原）。
+- 跨帧露脸镜头锁定同一套五官与人物设定：20 岁上下、清瘦匀称、非亚裔轮廓、深棕中长微卷发，深色短夹克 + 浅色素 T + 修身深色长裤 + 白球鞋。
+- 画风是参数预设（剪纸 / 扁平几何 / 水彩等），不是技能边界。
 
-### 3. 互斥分层 + 质检 + 全曲合片（推荐主流程）
+### ② 镜头语义排程
+- `shots.json` 的顺序必须跟歌词语义匹配，不是简单按帧号排；开头第二张图不得重复出现。
+- 结尾帧按用户要求定为夜晚繁华街道（F39/F40 已对调）。
+- 镜头变化（推拉、叠化）留给合片阶段按音乐和歌词设计。
 
-```bash
-# 统一入口：自动定位项目目录、同步技能脚本到项目、执行
-python3 run_mv.py locate                # 确认项目目录（或设 MV_PROJECT）
-python3 run_mv.py layers                # 构建 L0/L1/L2/L3 互斥分层（可加 --frames F03）
-python3 run_mv.py qa                    # 全 40 帧质检 → layers/qa_report.json
-python3 run_mv.py check                 # 渲染前场景自检（可加 --frames F03）
-python3 run_mv.py full                  # 分层渲染 + 叠化 + 三行双语字幕 + 母带 → 全曲/短版
-python3 run_mv.py editor                # 生成手机端歌词时间轴编辑器.html
-```
+### ③ 静帧呼吸感动效
+完整规则见 [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)。核心四条：
+1. **互斥分层**：`L0_background` / `L1_subject`（严格静止）/ `L2_motion_<name>`（原图真实存在的可动元素）/ `L3_light`，**L1 与 L2 零重叠**，`BG_PARALLAX = 0`；
+2. **整幅相似变换镜头**：缩放 + 平移同一矩阵作用于全画面，直线永远直；
+3. **元素刚体微动**：先抠出、擦净原位，再等比贴回；室内/车内头发衣摆不动，户外才给头发/树叶/纸张/悬空下垂腿 0.8–1.1° 长周期错相微摆；
+4. **光与质检**：双频光斑、体积光束、三层浮尘、锁定屏幕坐标的纸纹；`qa_layers.py` 逐帧验收，有 FAIL 不渲染（`pass=40, warn=0, fail=0`）。
 
-项目定位顺序：`MV_PROJECT` 环境变量 → 当前目录及一级子目录 → `/workspace/concrete-season`。标准布局见 `references/workflow.md` 第二节。
+### ④ 歌词时间轴与字幕
+- 编辑器是**自包含单文件 HTML**（内嵌 MP3、波形峰值、歌词数据），手机可直接打开、离线可用；默认使用 `data/rows_final.json` 的 69 行校准歌词。
+- 设计规格与用户锁定偏好见 `references/lyrics_editor.md`：顶栏时间 / 模式 / 复制 JSON 固定布局；刻度条定位播放头、空白处左右滑平移视野；金色接缝改两句分界；三行模式禁重叠、单行可覆盖加轨。
+- 外置常驻按钮：**拆分**（按 句号→叹号→问号→破折号→省略号→分号→逗号→顿号 优先级，直接替换原句，按字数分配时间，英文同步切）、**合并**（仅相邻块可选，点 ✓ 完成）、**复制**（复制完全一致的一条接在后边）、**↶ 撤销 / ↷ 重做**（最多 80 步）。
+- 编辑卡只保留「从头听 / i←当前 / o←当前 / 切开 / 删除本行」，不要「＋ 新行」（曾因空间判断逻辑被用户要求删除）。
 
-### 4. 跨 AI / 跨设备安装
-
-- **上传技能包**：把本目录打包为 zip（不含 `.git`），在目标 AI 平台上传为技能即可；核心入口就是根目录的 `SKILL.md`。
-- **WorkBuddy / CodeBuddy 环境一键安装**：
-  ```bash
-  python3 mv_sync.py install     # 安装到 ~/.codebuddy/skills/still-breath-motion
-  ```
-  同一环境的所有新对话自动加载；更新只需重跑 `install` 或替换该目录。
-- **工程文本同步**：`mv_sync.py push-project / pull-project` 与 `BeiHangKe/mv-stills` 同步脚本、锚点、rows/shots（大二进制静帧/音频/成片不入库，走压缩包或 Release）。
+### ⑤ 全曲合片
+- 720×1280 分层渲染 → 0.32s 叠化 → 升 1080×1920 + 三行双语字幕 + 母带，输出 `水泥季节_ConcreteSeason_全曲.mp4` 与 `副歌短版.mp4`。
+- 片尾只写歌名 + 译文 + 署名「北杭 / Maxwell」，**不出现「制作人」三字**；封面基准帧 F09，不另出封面。
+- 改了 `rows.json` 就必须重渲全曲与短版，现存 MP4 若基于旧字幕则视为过期。
 
 ## 红线（绝不违反）
 
 - **不用逐像素深度 remap / 位移场**：同色面内位移不均必然拉弯硬边、让远处建筑群起波纹；镜头只做整幅相似变换。
-- **分层严格互斥**：`L1` 与 `L2` 零重叠，sprite 加载时再次扣除人物区；`BG_PARALLAX = 0`，背景绝不视差滑动。
+- **分层严格互斥**，sprite 加载时再次扣除人物区；背景绝不视差滑动。
 - **不新增原图没有的元素**：车、鸟、人、云、光斑都必须在原图里先定位到，再「抠出 → 擦除 → 贴回」。
-- **元素只做统一相似变换下的刚体运动**：整只平移 / 绕固定端小角度旋转 / 等比缩放，禁止拉伸压缩；SAM 框误含人脸（重叠率 >45%）自动剔除。
-- **室内/车内无风：头发、衣摆一律不动**；户外才给头发/树叶/纸张/悬空下垂腿微摆（0.8–1.1°、长周期、错相）。
-- **局部提亮，不整帧压暗**：光斑/光束/浮尘在原图已有光源处呼吸，纸纹锁定屏幕坐标。
+- **元素只做统一相似变换下的刚体运动**，禁止拉伸压缩；SAM 框误含人脸（重叠率 >45%）自动剔除。换 SAM3 不能根治分层问题，根因是重叠与视差。
+- **室内无风不动头发衣摆**；户外微摆要长周期、小角度、错相。
+- **局部提亮，不整帧压暗**；光斑光束浮尘只在原图已有光源处呼吸。
 - **坐标必须实测**：放大加网格量像素；改锚点或重建分层后**必须跑 `qa`**，有 FAIL 不渲染。
 
 ## 文件地图
 
 | 路径 | 作用 |
 |---|---|
-| `SKILL.md` | 技能入口（本文件） |
+| `SKILL.md` | 顶层入口：MV 制作工作流（本文件） |
+| `modules/breath-motion/SKILL.md` | 环节③「静帧呼吸感动效」完整技术规范（可独立使用） |
 | `run_mv.py` | ★ 统一入口：locate / sync / layers / qa / check / full / editor / anchor |
-| `mv_sync.py` | 安装到全局技能目录 + 工程文本 GitHub 同步 |
-| `build_layers.py` | ★ 互斥分层构建：L0/L1/L2/L3 + `layer_manifest.json`，自动剔除误含人脸的元素 |
-| `breath_scene4.py` | ★ 分层驱动渲染引擎 v6（背景零视差、光效/浮尘独立运动） |
-| `render_full.py` | ★ 全曲合片：40 镜头 + 0.32s 叠化 + 三行双语字幕 + 母带 + 副歌短版 |
-| `qa_layers.py` | ★ 全 40 帧质检（互斥 / 静态重建误差 / 头脸保护区 / 背景视差） |
-| `breath_scene2.py` | v3 单帧快速管线（sprite + 节拍镜头），适合无分层样片与通用静帧 |
-| `check_scene.py` | 渲染前自检：抠像健康度、擦除波及、出画、车道约束、镜头缩放 |
-| `breath_pipeline.py` | 公共工具（ffmpeg 探测、缓存、绘制原语） |
-| `make_mobile_timeline.py` | 手机端歌词时间轴编辑器生成器（自包含单文件 HTML） |
-| `references/method.md` | 通用方法论、v3 锚点字段、运动配方库与自检清单 |
-| `references/workflow.md` | 完整七步工作流、工程布局、用户锁定偏好 |
-| `references/lyrics_editor.md` | 手机歌词编辑器设计规格与数据契约 |
-| `references/pitfalls.md` | 已修 bug 与预防清单（畸变/滑动/SAM3 结论/手机 UX） |
-| `references/breath_spec.md` | 原版呼吸感动效详细规范 |
+| `mv_sync.py` | 安装到全局技能目录 + GitHub 同步技能与工程文本 |
+| `build_layers.py` / `breath_scene4.py` / `render_full.py` / `qa_layers.py` | 环节③⑤：互斥分层、分层渲染引擎 v6、全曲合片、全帧质检 |
+| `breath_scene2.py` / `check_scene.py` / `breath_pipeline.py` | v3 快速样片管线、渲染前自检、公共工具 |
+| `make_mobile_timeline.py` | 环节④：手机歌词时间轴编辑器生成器 |
+| `references/workflow.md` | 完整工作流、工程布局、用户锁定偏好 |
+| `references/lyrics_editor.md` | 环节④：编辑器 UX 设计规格与数据契约 |
+| `references/pitfalls.md` | 已修 bug 与预防清单（畸变 / 滑动 / SAM3 结论 / 手机 UX） |
+| `references/breath_spec.md` / `references/method.md` / `references/legacy_handoff.md` | 动效规范、通用方法论、早期交接记录 |
 | `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 69 行歌词 / 节拍特征） |
 | `data/` | 最终歌词与镜头排程快照，保证空环境也能重建编辑器 |
 | `project_state.json` | 最近一次同步的工程状态快照 |
 
-## 内置案例：《水泥季节 / Concrete Season》
+## 内置案例、安装与同步
 
-40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54，署名「北杭 / Maxwell」）。最终状态：16 张重画 + 24 张原图、F39/F40 对调以夜晚繁华街道收尾、分层 v6 质检 `pass=40, warn=0, fail=0`、69 行校准歌词、全曲与副歌短版已合成。
+**《水泥季节 / Concrete Season》**：40 帧扁平剪纸风竖屏 MV（179.84s，1080×1920/30fps，BPM 86.54）。最终状态：16 张重画 + 24 张原图、F39/F40 对调、分层 v6 质检 `pass=40, warn=0, fail=0`、69 行校准歌词。复现时把交接包解压到项目目录，设 `MV_PROJECT` 指向它；案例参数在 `presets/concrete-season/`，新项目复制为 `presets/<你的项目>/` 后按实际画面实测替换，**不要照抄坐标**。
 
-复现或继续迭代时，把交接包解压到项目目录（如 `/workspace/concrete-season`），设置 `MV_PROJECT` 指向它，然后直接运行 `run_mv.py`。案例参数在 `presets/concrete-season/`；新项目复制该目录为 `presets/<你的项目>/`，按目标风格实测替换抠像与光带参数，**不要照抄坐标**。
+- **上传到其他 AI**：把本目录（不含 `.git`）打包为 zip，根 `SKILL.md` 即技能入口。
+- **WorkBuddy / CodeBuddy 安装**：`python3 mv_sync.py install` → `~/.codebuddy/skills/still-breath-motion`（目录名沿用历史仓库名以保证已绑定兼容，技能显示名是「MV 制作工作流」）。
+- **GitHub 同步**：技能源 `BeiHangKe/still-breath-motion`；工程文本源 `BeiHangKe/mv-stills`。对话里说「从 GitHub 同步技能」即执行 `mv_sync.py pull-skill`；更新后 `push-skill` 推送并重新打包 zip。大二进制（静帧 / 母带 / layers / 成片）不入库，走项目目录或压缩包。
 
 环境依赖：Python 3.10+，`opencv-python numpy pillow scipy scikit-image transformers torch imageio-ffmpeg` + `ffmpeg`；SAM2 权重 `facebook/sam2.1-hiera-tiny`（CPU 即可，首次自动下载，掩码缓存在 `.breath_cache/`）。
