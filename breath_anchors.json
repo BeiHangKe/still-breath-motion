@@ -2,7 +2,7 @@
  "F01": {
   "seed": 31,
   "grain": 1.0,
-  "motes": 42,
+  "motes": 58,
   "scene2": true,
   "frame": "F01",
   "music": true,
@@ -265,7 +265,7 @@
  "F02": {
   "seed": 32,
   "grain": 0.9,
-  "motes": 45,
+  "motes": 60,
   "scene2": true,
   "frame": "F02",
   "music": true,
@@ -650,6 +650,27 @@
     "sway_x": 1.62,
     "sway_y": 0.64,
     "keep": "largest"
+   },
+   {
+    "name": "plantFG",
+    "type": "foliage",
+    "box_px": [
+     0,
+     900,
+     190,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     30,
+     1270
+    ],
+    "deg": 1.6,
+    "period": 3.0,
+    "phase": 0.9,
+    "sway_x": 1.8,
+    "sway_y": 0.6
    }
   ],
   "wind": 1.0
@@ -733,23 +754,43 @@
     "keep": "all"
    },
    {
-    "name": "leafR",
+    "name": "leafTop",
     "type": "fabric",
     "box_px": [
-     440,
-     350,
-     550,
-     470
+     600,
+     200,
+     700,
+     290
     ],
     "pivot_px": [
-     495,
-     410
+     620,
+     250
     ],
-    "deg": 1.74,
+    "deg": 1.2,
     "period": 4.8,
-    "phase": 2.1,
-    "sway_x": 2.7,
-    "sway_y": 1.6,
+    "phase": 0.9,
+    "sway_x": 1.6,
+    "sway_y": 0.8,
+    "keep": "all"
+   },
+   {
+    "name": "leafMid",
+    "type": "fabric",
+    "box_px": [
+     590,
+     360,
+     700,
+     460
+    ],
+    "pivot_px": [
+     620,
+     420
+    ],
+    "deg": 1.2,
+    "period": 4.8,
+    "phase": 2.3,
+    "sway_x": 1.6,
+    "sway_y": 0.8,
     "keep": "all"
    }
   ],
@@ -813,7 +854,29 @@
     "drift_period": 6.2
    }
   ],
-  "elements": [],
+  "elements": [
+   {
+    "name": "curtain",
+    "type": "fabric",
+    "box_px": [
+     540,
+     20,
+     720,
+     360
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     640,
+     40
+    ],
+    "deg": 1.3,
+    "period": 4.2,
+    "phase": 0.8,
+    "sway_x": 1.2,
+    "sway_y": 0.4
+   }
+  ],
   "motes_gain": 1.18,
   "wind": 0.0
  },
@@ -874,9 +937,44 @@
     "drift_period": 6.2
    }
   ],
-  "elements": [],
+  "elements": [
+   {
+    "name": "plantL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     390,
+     95,
+     580
+    ],
+    "keep": "all",
+    "variant": 0,
+    "pivot_px": [
+     10,
+     570
+    ],
+    "deg": 1.5,
+    "period": 3.2,
+    "phase": 0.6,
+    "sway_x": 1.5,
+    "sway_y": 0.5
+   }
+  ],
   "motes_gain": 1.18,
-  "wind": 0.0
+  "wind": 0.0,
+  "light_beams": [
+   {
+    "x": 0.72,
+    "y": 0.22,
+    "ang": 108,
+    "spread": 26,
+    "length": 0.5,
+    "strength": 0.065,
+    "period": 5.6,
+    "phase": 0.9,
+    "sway": 5
+   }
+  ]
  },
  "F06": {
   "seed": 46,
@@ -1163,24 +1261,25 @@
   ],
   "elements": [
    {
-    "name": "hair1",
-    "type": "hair",
+    "name": "plantRed",
+    "type": "foliage",
     "box_px": [
-     185,
-     706,
-     212,
-     754
+     80,
+     410,
+     240,
+     570
     ],
+    "keep": "all",
+    "variant": 0,
     "pivot_px": [
-     205,
-     708
+     110,
+     550
     ],
-    "deg": 1.35,
-    "period": 3.5,
-    "phase": 2.7,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
+    "deg": 1.5,
+    "period": 3.1,
+    "phase": 1.2,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "light_beams": [
@@ -1372,6 +1471,27 @@
     "phase": 1.5,
     "period": 8.0,
     "keep": "all"
+   },
+   {
+    "name": "plantFG",
+    "type": "foliage",
+    "box_px": [
+     520,
+     760,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     690,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 2.8,
+    "phase": 1.5,
+    "sway_x": 1.8,
+    "sway_y": 0.6
    }
   ],
   "wind": 1.0,
@@ -1424,8 +1544,51 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [],
-  "wind": 1.0
+  "elements": [
+   {
+    "name": "lantern",
+    "type": "fabric",
+    "box_px": [
+     300,
+     50,
+     420,
+     170
+    ],
+    "keep": "all",
+    "variant": 2,
+    "pivot_px": [
+     360,
+     60
+    ],
+    "deg": 1.0,
+    "period": 4.5,
+    "phase": 1.1,
+    "sway_x": 1.0,
+    "sway_y": 0.4,
+    "mask_drop": [
+     [
+      0,
+      0,
+      720,
+      48
+     ]
+    ]
+   }
+  ],
+  "wind": 1.0,
+  "light_beams": [
+   {
+    "x": 0.36,
+    "y": 0.09,
+    "ang": 92,
+    "spread": 22,
+    "length": 0.48,
+    "strength": 0.055,
+    "period": 6.0,
+    "phase": 1.6,
+    "sway": 4
+   }
+  ]
  },
  "F14": {
   "seed": 44,
@@ -1546,7 +1709,71 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [],
+  "elements": [
+   {
+    "name": "hair1",
+    "type": "hair",
+    "box_px": [
+     260,
+     440,
+     370,
+     630
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     340,
+     460
+    ],
+    "deg": 1.2,
+    "period": 3.6,
+    "phase": 0.8,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantTop",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     190,
+     280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.0,
+    "phase": 1.3,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBot",
+    "type": "foliage",
+    "box_px": [
+     0,
+     980,
+     220,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.2,
+    "phase": 2.1,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   }
+  ],
   "wind": 0.0,
   "light_beams": [
    {
@@ -1826,7 +2053,20 @@
    }
   ],
   "elements": [],
-  "wind": 0.0
+  "wind": 0.0,
+  "light_beams": [
+   {
+    "x": 0.78,
+    "y": 0.14,
+    "ang": 130,
+    "spread": 26,
+    "length": 0.68,
+    "strength": 0.07,
+    "period": 6.2,
+    "phase": 0.5,
+    "sway": 5
+   }
+  ]
  },
  "F20": {
   "seed": 50,
@@ -1906,6 +2146,90 @@
     "sway_x": 1.53,
     "sway_y": 0.56,
     "keep": "largest"
+   },
+   {
+    "name": "vineL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     360,
+     360
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     30,
+     10
+    ],
+    "deg": 1.3,
+    "period": 3.4,
+    "phase": 0.5,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "vineR",
+    "type": "foliage",
+    "box_px": [
+     360,
+     0,
+     720,
+     360
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     690,
+     10
+    ],
+    "deg": 1.3,
+    "period": 3.6,
+    "phase": 1.9,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     900,
+     220,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 1.0,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     500,
+     820,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.2,
+    "phase": 2.3,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "light_beams": [
@@ -2001,6 +2325,48 @@
     "sway_x": 1.26,
     "sway_y": 0.48,
     "keep": "all"
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     920,
+     280,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 2.9,
+    "phase": 0.6,
+    "sway_x": 1.8,
+    "sway_y": 0.6
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     500,
+     940,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 2,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.1,
+    "phase": 1.8,
+    "sway_x": 1.8,
+    "sway_y": 0.6
    }
   ],
   "wind": 1.0
@@ -2228,6 +2594,48 @@
     "sway_x": 1.26,
     "sway_y": 0.48,
     "keep": "all"
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     1000,
+     190,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 1.2,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     500,
+     1000,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.3,
+    "phase": 2.4,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0
@@ -2316,6 +2724,44 @@
     "sway_x": 1.8,
     "sway_y": 0.64,
     "keep": "all"
+   },
+   {
+    "name": "bird1",
+    "type": "bird",
+    "box_px": [
+     600,
+     160,
+     690,
+     250
+    ],
+    "keep": "largest",
+    "variant": 2,
+    "drift": 24,
+    "bob": 1.6,
+    "freq": 0.42,
+    "phase": 1.0,
+    "deg": 3.0
+   },
+   {
+    "name": "plantTL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     160,
+     380
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.2,
+    "phase": 1.7,
+    "sway_x": 1.4,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0
@@ -2364,8 +2810,106 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [],
-  "wind": 1.0
+  "elements": [
+   {
+    "name": "hair1",
+    "type": "hair",
+    "box_px": [
+     80,
+     500,
+     220,
+     700
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     190,
+     510
+    ],
+    "deg": 1.1,
+    "period": 3.8,
+    "phase": 0.9,
+    "sway_x": 1.3,
+    "sway_y": 0.4
+   },
+   {
+    "name": "plantTL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     130,
+     400
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.1,
+    "phase": 0.5,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     860,
+     190,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 1.4,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     500,
+     980,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.4,
+    "phase": 2.5,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   }
+  ],
+  "wind": 1.0,
+  "light_beams": [
+   {
+    "x": 0.68,
+    "y": 0.16,
+    "ang": 112,
+    "spread": 28,
+    "length": 0.62,
+    "strength": 0.065,
+    "period": 5.8,
+    "phase": 1.2,
+    "sway": 5
+   }
+  ]
  },
  "F26": {
   "seed": 56,
@@ -2445,6 +2989,90 @@
     "sway_x": 1.53,
     "sway_y": 0.56,
     "keep": "largest"
+   },
+   {
+    "name": "paperA",
+    "type": "fabric",
+    "box_px": [
+     220,
+     280,
+     350,
+     430
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     280,
+     320
+    ],
+    "deg": 2.2,
+    "period": 3.4,
+    "phase": 0.5,
+    "sway_x": 2.6,
+    "sway_y": 1.4
+   },
+   {
+    "name": "paperB",
+    "type": "fabric",
+    "box_px": [
+     480,
+     360,
+     640,
+     520
+    ],
+    "keep": "all",
+    "variant": 2,
+    "pivot_px": [
+     540,
+     400
+    ],
+    "deg": 2.2,
+    "period": 3.8,
+    "phase": 1.7,
+    "sway_x": 2.6,
+    "sway_y": 1.4
+   },
+   {
+    "name": "plantTL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     220,
+     560
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.0,
+    "phase": 0.8,
+    "sway_x": 1.5,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     960,
+     240,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.3,
+    "phase": 2.0,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "light_beams": [
@@ -2546,6 +3174,27 @@
     "sway_x": 1.26,
     "sway_y": 0.48,
     "keep": "all"
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     800,
+     250,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 1.1,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0,
@@ -2621,7 +3270,71 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [],
+  "elements": [
+   {
+    "name": "plantTR",
+    "type": "foliage",
+    "box_px": [
+     420,
+     0,
+     720,
+     380
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.2,
+    "phase": 0.6,
+    "sway_x": 1.5,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     900,
+     250,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.1,
+    "phase": 1.6,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     480,
+     880,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.4,
+    "phase": 2.3,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   }
+  ],
   "wind": 1.0
  },
  "F29": {
@@ -3004,6 +3717,27 @@
     "phase": 1.7,
     "period": 8.0,
     "keep": "all"
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     920,
+     260,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 0.9,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0,
@@ -3076,6 +3810,27 @@
     "sway_x": 1.98,
     "sway_y": 0.8,
     "keep": "all"
+   },
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     860,
+     210,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.2,
+    "phase": 1.4,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0
@@ -3083,8 +3838,8 @@
  "F34": {
   "seed": 64,
   "grain": 0.9,
-  "motes": 64,
-  "motes_gain": 1.18,
+  "motes": 68,
+  "motes_gain": 1.25,
   "scene2": true,
   "frame": "F34",
   "music": true,
@@ -3124,49 +3879,21 @@
     "drift_period": 7.3
    }
   ],
-  "elements": [
+  "elements": [],
+  "wind": 1.0,
+  "light_beams": [
    {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     275,
-     252,
-     336,
-     336
-    ],
-    "pivot_px": [
-     280,
-     256
-    ],
-    "deg": 1.35,
-    "period": 4.38,
-    "phase": 2.7,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     300,
-     600,
-     470,
-     880
-    ],
-    "pivot_px": [
-     360,
-     610
-    ],
-    "deg": 1.16,
-    "period": 4.3,
-    "phase": 1.9,
-    "sway_x": 1.44,
-    "sway_y": 0.48,
-    "keep": "all"
+    "x": 0.18,
+    "y": 0.12,
+    "ang": 118,
+    "spread": 28,
+    "length": 0.72,
+    "strength": 0.06,
+    "period": 6.0,
+    "phase": 1.1,
+    "sway": 4
    }
-  ],
-  "wind": 1.0
+  ]
  },
  "F35": {
   "seed": 65,
@@ -3327,6 +4054,27 @@
     "sway_x": 1.08,
     "sway_y": 0.48,
     "keep": "all"
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     520,
+     780,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.3,
+    "phase": 1.0,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "light_beams": [
@@ -3463,6 +4211,19 @@
   "ripple": [
    0.19,
    0.8
+  ],
+  "light_beams": [
+   {
+    "x": 0.5,
+    "y": 0.12,
+    "ang": 92,
+    "spread": 26,
+    "length": 0.66,
+    "strength": 0.065,
+    "period": 5.4,
+    "phase": 1.0,
+    "sway": 5
+   }
   ]
  },
  "F38": {
@@ -3543,6 +4304,65 @@
     "sway_x": 1.53,
     "sway_y": 0.56,
     "keep": "largest"
+   },
+   {
+    "name": "vineTL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     0,
+     200,
+     440
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     10
+    ],
+    "deg": 1.4,
+    "period": 3.2,
+    "phase": 0.7,
+    "sway_x": 1.4,
+    "sway_y": 0.5
+   },
+   {
+    "name": "bird1",
+    "type": "bird",
+    "box_px": [
+     500,
+     160,
+     600,
+     260
+    ],
+    "keep": "largest",
+    "variant": 1,
+    "drift": 24,
+    "bob": 1.6,
+    "freq": 0.42,
+    "phase": 2.1,
+    "deg": 3.0
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     520,
+     960,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.1,
+    "phase": 1.8,
+    "sway_x": 1.6,
+    "sway_y": 0.5
    }
   ],
   "wind": 1.0,
@@ -3700,7 +4520,50 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [],
+  "elements": [
+   {
+    "name": "plantBL",
+    "type": "foliage",
+    "box_px": [
+     0,
+     980,
+     280,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     20,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.3,
+    "phase": 1.2,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   },
+   {
+    "name": "plantBR",
+    "type": "foliage",
+    "box_px": [
+     480,
+     980,
+     720,
+     1280
+    ],
+    "keep": "all",
+    "variant": 1,
+    "pivot_px": [
+     700,
+     1270
+    ],
+    "deg": 1.5,
+    "period": 3.0,
+    "phase": 2.4,
+    "sway_x": 1.6,
+    "sway_y": 0.5
+   }
+  ],
   "light_beams": [
    {
     "x": 0.5,

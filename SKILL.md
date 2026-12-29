@@ -52,7 +52,7 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 - 镜头变化（推拉、叠化）留给合片阶段按音乐和歌词设计。
 
 ### ③ 静帧呼吸感动效
-完整规则见 [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md)。核心四条：
+完整规则见 [`modules/breath-motion/SKILL.md`](modules/breath-motion/SKILL.md) 与 [`references/element_audit.md`](references/element_audit.md)（逐帧盘点清单）。**必须先逐张看完全部静帧、登记所有真实存在的可动要素（鸟、纸、落叶、树叶、藤蔓、户外头发、云、窗帘、灯笼、雨滴、涟漪、车流、光束），再决定做不做**；禁止用户点到哪一帧才补哪一帧。核心四条：
 1. **互斥分层**：`L0_background` / `L1_subject`（严格静止）/ `L2_motion_<name>`（原图真实存在的可动元素）/ `L3_light`，**L1 与 L2 零重叠**，`BG_PARALLAX = 0`；
 2. **整幅相似变换镜头**：缩放 + 平移同一矩阵作用于全画面，直线永远直；
 3. **元素刚体微动**：先抠出、擦净原位，再等比贴回；室内/车内头发衣摆不动，户外才给头发/树叶/纸张/悬空下垂腿 0.8–1.1° 长周期错相微摆；
@@ -93,6 +93,7 @@ python3 run_mv.py full         # 环节⑤：分层渲染 + 叠化 + 三行双�
 | `references/workflow.md` | 完整工作流、工程布局、用户锁定偏好 |
 | `references/lyrics_editor.md` | 环节④：编辑器 UX 设计规格与数据契约 |
 | `references/pitfalls.md` | 已修 bug 与预防清单（畸变 / 滑动 / SAM3 结论 / 手机 UX） |
+| `references/element_audit.md` | ★ 逐帧可动元素盘点流程与 40 帧登记清单（含 SAM variant 筛选、叠加验收） |
 | `references/breath_spec.md` / `references/method.md` / `references/legacy_handoff.md` | 动效规范、通用方法论、早期交接记录 |
 | `presets/concrete-season/` | 《水泥季节》最终案例（40 帧锚点 / 40 镜排程 / 77 行歌词 / 节拍特征） |
 | `data/` | 最终歌词与镜头排程快照，保证空环境也能重建编辑器 |
