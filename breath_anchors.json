@@ -1359,21 +1359,6 @@
     "keep": "all"
    },
    {
-    "name": "cloudL",
-    "type": "cloud",
-    "box_px": [
-     0,
-     0,
-     190,
-     140
-    ],
-    "drift": 11,
-    "bob": 1.4,
-    "phase": 0.3,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
     "name": "cloudM",
     "type": "cloud",
     "box_px": [
@@ -1385,21 +1370,6 @@
     "drift": 13,
     "bob": 1.6,
     "phase": 1.5,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
-    "name": "cloudR",
-    "type": "cloud",
-    "box_px": [
-     520,
-     0,
-     720,
-     130
-    ],
-    "drift": 10,
-    "bob": 1.3,
-    "phase": 2.8,
     "period": 8.0,
     "keep": "all"
    }
