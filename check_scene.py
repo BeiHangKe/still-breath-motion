@@ -126,13 +126,7 @@ def main():
     ap.add_argument('--anchors', default=os.path.join(ROOT, 'breath_anchors.json'))
     ap.add_argument('--frames', nargs='+', default=None)
     ap.add_argument('--dur', type=float, default=5.0)
-    ap.add_argument('--shots', default=None)
-    ap.add_argument('--features', default=None)
     args = ap.parse_args()
-    if args.shots:
-        b2.SHOTS_PATH = args.shots
-    if args.features:
-        b2.FEATURES_PATH = args.features
     A = json.load(open(args.anchors))
     frames = args.frames or [k for k in A if isinstance(A[k], dict) and A[k].get('scene2')]
     total_fail = 0

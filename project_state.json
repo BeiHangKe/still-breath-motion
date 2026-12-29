@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-29",
+  "project": "/workspace/concrete-season",
+  "skill_name": "静帧呼吸感动效 / still-breath-motion",
+  "skill_repo": "BeiHangKe/still-breath-motion",
+  "project_repo": "BeiHangKe/mv-stills",
+  "title": "水泥季节 / Concrete Season",
+  "artist": "北杭 / Maxwell",
+  "duration_sec": 179.84,
+  "fps": 30,
+  "resolution": [1080, 1920],
+  "bpm": 86.54,
+  "frames": 40,
+  "still_selection": "16 张重画 + 24 张原图；F39/F40 对调，夜晚繁华街道收尾",
+  "layer_version": "v6（互斥分层，BG_PARALLAX=0）",
+  "qa_result": "pass=40, warn=0, fail=0",
+  "rows_count": 69,
+  "rows_final_snapshot": "data/rows_final.json",
+  "shots_snapshot": "data/shots_final.json",
+  "deliverables": {
+    "editor": "歌词时间轴编辑器.html",
+    "gallery": "最终版展示.html",
+    "full_mp4": "水泥季节_ConcreteSeason_全曲.mp4",
+    "chorus_mp4": "水泥季节_ConcreteSeason_副歌短版.mp4"
+  },
+  "pending": "现有全曲 MP4 仍基于旧版 70 行歌词；按用户 69 行最终时间轴重渲全曲与短版"
+}

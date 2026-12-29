@@ -1,12 +1,11 @@
-# 案例交接说明：《水泥季节》剪纸风 MV
+# 案例交接说明：《水泥季节》剪纸风 MV（2026-12-29 最终版）
 
-> 生成日期：2026-12-28 ｜ 本文是「静帧呼吸感动效」技能的**案例记录**，路径以原完整交接包解压后的 `水泥季节/` 为准；通用方法见技能根目录 `SKILL.md` 与 `references/method.md`。
-> 工作目录：解压后的 `水泥季节/`
-> 读完本文件 + `呼吸感动效流程.md`，就能接手继续渲染，不需要前序对话。
+> 本文是「静帧呼吸感动效」技能的**案例记录**。以下路径以原完整交接包解压后的项目目录（如 `水泥季节/`）为准；通用方法与 v6 主流程见技能根目录 `SKILL.md`、`references/workflow.md`、`references/pitfalls.md`。
+> 本目录 `breath_anchors.json` / `shots.json` / `rows.json` / `features.json` 已更新为**最终 40 帧 / 40 镜 / 69 行歌词**版本；文中第 7–9 节的历史坐标与早期试跑记录仅作方法参考。
 
 ## 1. 一句话现状
 
-40 张静帧、母带、镜头排程、字幕、旧渲染器都在 `handoff/`；新的**无畸变呼吸感管线 `breath_scene2.py` 已跑通**，**F01 / F02 / F09 三帧样片已验收**（`samples/`），其余 **F03–F40 尚未做锚点**。全曲成片未合成。
+40 张最终静帧（16 张重画 + 24 张原图，F39/F40 对调以夜晚繁华街道收尾）、母带、40 镜排程、69 行歌词均已定稿；**v6 互斥分层全 40 帧质检 `pass=40, warn=0, fail=0`**，全曲 1080×1920 MP4 与副歌短版已合成，手机端歌词时间轴编辑器已交付。后续改动请走 `run_mv.py layers / qa / full / editor`。
 
 ## 2. 这套方法是什么（以及为什么这样做）
 
@@ -35,13 +34,18 @@
 ├── breath_scene2.py         # ★ 主渲染管线（scene2：sprite + 音乐节拍镜头）
 ├── breath_pipeline.py       # 旧版（提供公共工具 FF/CACHE/绘制原语；legacy 深度管线已停用）
 ├── check_scene.py           # 渲染前自检：抠像/擦除/位移/车道/镜头
-├── breath_anchors.json      # 逐帧锚点（目前只有 F01/F02/F09）
-├── samples/                 # 已验收样片：F01 / F02 / F09（720×1280，5 秒）
-└── handoff/                 # 原始资源包（不要改）
-    ├── assets/stills/       # 40 张静帧 F01…F40（png/jpg 混用）
+├── breath_anchors.json      # 逐帧锚点（F01…F40 全齐）
+├── layers/                  # v6 互斥分层 L0/L1/L2/L3 + qa_report.json
+├── breath_scene4.py         # ★ v6 分层渲染引擎（BG_PARALLAX=0）
+├── build_layers.py / qa_layers.py / render_full.py
+├── 歌词时间轴编辑器.html     # 手机端自包含歌词编辑器（69 行最终歌词）
+├── 最终版展示.html           # 40 帧选图展示与替换前后对照
+├── samples/                 # 早期单帧样片：F01 / F02 / F09（720×1280，5 秒）
+└── handoff/                 # 原始资源包
+    ├── assets/stills/       # 40 张最终静帧 F01…F40（png/jpg 混用）
     ├── master.wav           # 母带（179.84s，BPM 86.54）
     ├── audio/shots.json     # 40 镜排程：t0/t1/z(缩放)/c(焦点)/fx/转场
-    ├── audio/rows.json      # 36 条双语字幕排程
+    ├── audio/rows.json      # 69 条双语字幕排程（最终校准版）
     ├── features.json        # beat_times / rms / bpm（镜头节拍脉冲用）
     ├── renderer/            # 旧渲染器（plates.py / lyrics.py / lib.py）
     ├── scripts/render_all.sh# 旧成片脚本（合片时参考）
@@ -131,17 +135,12 @@ python3 breath_scene2.py --still handoff/assets/stills/F03.jpg \
 - **人物特写衣服别动**：只对 `hair` 元素给发根支点，身体/衣服完全静止。
 - **别再看渲染视频找 bug**：先跑 `check_scene.py`，再用抽帧放大图目检。
 
-## 10. 剩余工作
+## 10. 当前待办（2026-12-29）
 
-1. **F03–F40 逐帧铺**：每帧按第 6 节 SOP（约 2–3 次交互/帧）。建议顺序：先 F03–F10 出样片给用户验收，再批量。
-2. **每帧注意**：`shots.json` 的 `fx` 只是旧渲染器的提示（如 `leaves`/`lamp`/`motes`），**是否真的有元素以静帧画面为准**。
-3. **全曲合片（尚未做）**：
-   - 用 `breath_scene2.py` 的镜头/元素层替代 `handoff/renderer/plates.py` 里的整帧缩放 + fx 叠加；
-   - 保留 `shots.json` 的镜头时长、叠化转场（`td`）、`lyrics.py` 的三行双语字幕、片头标题卡/片尾署名；
-   - 按 `render_all.sh` 的流程：分段渲染 → concat → 合 `master.wav` → 出副歌短版；
-   - 全曲画幅 1080×1920；进入全曲阶段再升分辨率（样片用 720×1280 即可）。
-4. KTV 式细节：`handoff/audio/rows.json` 的 36 条双语字幕时间轴未改。
+1. 用户已在歌词编辑器中校准出 **69 行最终歌词**，现有全曲 MP4 仍是上一版 70 行字幕；下一步按最终 `handoff/audio/rows.json` 重渲全曲与副歌短版：`python3 run_mv.py qa && python3 run_mv.py full`。
+2. `shots.json` 的 `fx` 只是旧渲染器提示，**是否真有元素以静帧画面为准**；室内/车内一律不摆头发与衣摆，户外才微摆。
+3. 禁止批量风格化替换静帧：最终选图固定为 16 张重画 + 24 张原图。
 
 ## 11. 给下一个 AI 的开场提示词（可直接粘贴）
 
-> 你是《水泥季节》MV 的动效工程师。先读 `SKILL.md`、`NEXT_AI_HANDOFF.md`、`呼吸感动效流程.md`，然后跑 `python3 check_scene.py` 确认环境。当前 F01/F02/F09 已验收，其余 F03–F40 未做。请严格按 `NEXT_AI_HANDOFF.md` 第 6 节 SOP 逐帧补锚点：先读 `handoff/audio/shots.json` 的镜头参数，放大静帧量像素坐标，写 `breath_anchors.json`，跑 `check_scene.py`，再渲染 720×1280 样片并抽帧检查。禁止逐像素深度 remap、禁止新增原图没有的元素、元素只做刚体运动。先从 F03 开始，做完 F03–F05 给我看。
+> 你是《水泥季节》MV 的动效工程师。先读技能根目录 `SKILL.md`、`references/workflow.md`、`references/pitfalls.md`，再运行 `python3 run_mv.py anchor` 和 `python3 run_mv.py qa` 确认工程状态。当前 40 帧 v6 互斥分层已通过质检（pass=40, warn=0, fail=0），最终歌词 69 行已同步，待按最终时间轴重渲全曲与副歌短版。严格遵守：L1/L2 零重叠、`BG_PARALLAX=0`、元素只做统一相似变换下的刚体微动、室内头发不动、片头静止、夜晚繁华街道收尾。
