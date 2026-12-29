@@ -22,13 +22,14 @@ from breath_pipeline import FF, rz, screen_patch, dot, GLOW_WARM, GLOW_SMOKE
 
 LAYERS = os.path.join(ROOT, 'layers')
 W, H = 720, 1280
-MOTION_GAIN = 2.15     # 可动元素摆幅倍率
-LIGHT_GAIN = 1.70      # 光斑/光束强度倍率
-DRIFT_GAIN = 1.55      # 光斑漂移倍率
-MOTE_GAIN = 1.45       # 浮尘密度倍率
+MOTION_GAIN = 1.00     # 可动元素摆幅倍率
+LIGHT_GAIN = 1.00      # 光斑/光束强度倍率
+DRIFT_GAIN = 0.55      # 光斑漂移倍率
+MOTE_GAIN = 0.80       # 浮尘密度倍率
 BG_PARALLAX = 0.0      # 背景与人物严格同步，杜绝木板/墙面等静止结构相对滑动
-ZOOM_GAIN = 1.65       # 镜头推拉幅度倍率
-PAN_GAIN = 2.20        # 镜头摇移幅度倍率
+BEAT_GAIN = 0.20       # 鼓点整帧脉冲压到极轻，避免一跳一跳的眩晕感
+ZOOM_GAIN = 0.30       # 镜头推拉幅度倍率
+PAN_GAIN = 0.25        # 镜头摇移幅度倍率
 
 
 def load_rgba(path):
@@ -86,6 +87,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         return B.render_scene(still, anchors, out, dur=dur, W=W, H=H, fps=fps, crf=crf)
     bg, subj, light_layer, sprites = L['bg'], L['subj'], L['light'], L['sprites']
     cam = B.build_camera(anchors, dur, W, H)
+    cam['beat_amp'] = float(cam.get('beat_amp') or 0.0) * BEAT_GAIN
     cam['z0'] = 1.0 + (cam['z0'] - 1.0) * ZOOM_GAIN
     cam['z1'] = 1.0 + (cam['z1'] - 1.0) * ZOOM_GAIN
     cam['c0'] = [0.5 + (cam['c0'][0] - 0.5) * PAN_GAIN, 0.5 + (cam['c0'][1] - 0.5) * PAN_GAIN]
@@ -127,7 +129,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         rad_fall = np.clip(1 - dist / length, 0, 1) ** 1.35
         bm = (ang_fall * rad_fall * np.clip(dist / 18.0, 0, 1)).astype(np.float32)
         beam_masks.append((bm, b.get('strength', 0.055) * LIGHT_GAIN,
-                           b.get('period', 5.0), b.get('phase', 0.0), b.get('sway', 8.0) * 1.35))
+                           b.get('period', 5.0), b.get('phase', 0.0), b.get('sway', 8.0) * 0.45))
     beam_field = np.max([bm for bm, *_ in beam_masks], axis=0) if beam_masks else np.zeros((H, W), np.float32)
 
     wins = anchors.get('window_lights', [])
@@ -189,8 +191,8 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         z, cx, cy, env = B.camera_at(t, dur, cam, W, H)
 
         # L3a 原图光源高光层：独立缓慢漂移 + 呼吸（只提亮）
-        ldx = 10 * math.sin(2 * math.pi * t / 6.8 + 0.3)
-        ldy = 6 * math.cos(2 * math.pi * t / 5.5 + 1.1)
+        ldx = 4 * math.sin(2 * math.pi * t / 6.8 + 0.3)
+        ldy = 2.5 * math.cos(2 * math.pi * t / 5.5 + 1.1)
         lw = 0.17 * (0.5 + 0.5 * math.sin(2 * math.pi * t / 4.4 + 0.6))
         ll = cv2.warpAffine(light_layer, np.float32([[1, 0, ldx], [0, 1, ldy]]), (W, H),
                             flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
@@ -263,7 +265,7 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
 
         # L4 三层浮尘（屏幕坐标，户外叠加横向阵风漂移）
         wind = float(anchors.get('wind', 0.0))
-        wind_drift = wind * (8.5 * t + 2.4 * math.sin(2 * math.pi * t / 6.2 + 0.6))
+        wind_drift = wind * (3.5 * t + 1.2 * math.sin(2 * math.pi * t / 6.2 + 0.6))
         for mx0, my0, r, vy0, a0, ph, al, glow in motes:
             yy2 = ((my0 - t * vy0) % H + H) % H
             xx2 = (mx0 + math.sin(t * 0.55 + ph) * a0 + wind_drift * (0.7 + 0.55 * (r / 3.5))) % W
