@@ -202,9 +202,13 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
         z, cx, cy, env = B.camera_at(t, dur, cam, W, H)
         # 平滑音乐呼吸（放大—缩小）：片头 8.4s 与片尾署名卡完全静止，两端渐入渐出
         abs_t = cam.get('abs_t0', 0.0) + t
-        fin = min(1.0, max(0.0, (abs_t - B.MUSIC_START) / 1.0))
+        fin = min(1.0, max(0.0, (abs_t - B.MUSIC_START) / 1.8))
         fout = min(1.0, max(0.0, (still_after - abs_t) / 2.0))
         fade = (fin * fin * (3 - 2 * fin)) * (fout * fout * (3 - 2 * fout))
+        # 慢推拉与构图偏移同样随 fade 渐入，杜绝 F02 跨过 8.4s 音乐起点时的单帧跳变
+        z = 1.0 + (z - 1.0) * fade
+        cx = W / 2 + (cx - W / 2) * fade
+        cy = H / 2 + (cy - H / 2) * fade
         z *= 1.0 + breath_amp * math.sin(2 * math.pi * (abs_t - B.MUSIC_START) / breath_period) * fade
 
         # L3a 原图光源高光层：独立缓慢漂移 + 呼吸（只提亮）
