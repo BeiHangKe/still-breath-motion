@@ -27,25 +27,25 @@ W, H = 720, 1280
 # 逐帧带坐标网格目视重标（720x1280），必须完整包住头脸与身体且不含大片墙面。
 # 旧框多处偏到路灯/门框/地面，导致人脸未被 L1 静止层保护而被 L2 误抠撕裂。
 SUBJECT_BOX = {
- 'F01': None, 'F02': [225, 355, 295, 515], 'F03': None,
- 'F04': [165, 225, 345, 710], 'F05': [25, 385, 220, 745],
- 'F06': [230, 365, 375, 745], 'F07': [145, 325, 315, 745],
- 'F08': None, 'F09': [55, 205, 235, 1150],
- 'F10': [235, 315, 315, 555], 'F11': [140, 0, 370, 450],
- 'F12': [265, 285, 375, 585], 'F13': [125, 275, 325, 1280],
- 'F14': None, 'F15': [185, 285, 305, 615],
- 'F16': [285, 285, 395, 595], 'F17': None,
- 'F18': [105, 225, 345, 670], 'F19': [215, 245, 325, 525],
- 'F20': [215, 235, 305, 515], 'F21': [25, 325, 185, 1280],
- 'F22': [85, 265, 255, 585], 'F23': [135, 135, 285, 685],
- 'F24': [135, 165, 315, 575], 'F25': [25, 225, 115, 555],
- 'F26': [255, 250, 365, 555], 'F27': [215, 145, 345, 555],
- 'F28': [125, 105, 335, 665], 'F29': None, 'F30': None,
- 'F31': None, 'F32': [265, 315, 385, 595],
- 'F33': [20, 105, 155, 1280], 'F34': [125, 85, 255, 595],
- 'F35': [145, 215, 275, 595], 'F36': None, 'F37': None,
- 'F38': [125, 255, 315, 605], 'F39': None,
- 'F40': [285, 485, 365, 665],
+ 'F01': None, 'F02': [235, 550, 325, 800], 'F03': None,
+ 'F04': [90, 220, 340, 1280], 'F05': [30, 520, 290, 1280],
+ 'F06': [230, 530, 410, 1120], 'F07': [145, 530, 390, 1160],
+ 'F08': None, 'F09': [30, 120, 200, 640],
+ 'F10': [230, 470, 370, 790], 'F11': None,
+ 'F12': [170, 390, 320, 1190], 'F13': [70, 460, 310, 1170],
+ 'F14': [440, 550, 520, 720], 'F15': [230, 450, 380, 1170],
+ 'F16': [230, 390, 390, 1160], 'F17': None,
+ 'F18': [210, 330, 430, 800], 'F19': [200, 370, 350, 760],
+ 'F20': [220, 450, 340, 850], 'F21': [25, 370, 240, 1280],
+ 'F22': [175, 340, 350, 1180], 'F23': [280, 250, 540, 1180],
+ 'F24': [240, 350, 470, 1150], 'F25': [30, 380, 160, 1150],
+ 'F26': [270, 390, 430, 1160], 'F27': [210, 280, 370, 1050],
+ 'F28': [120, 160, 360, 1160], 'F29': None, 'F30': None,
+ 'F31': [205, 470, 275, 640], 'F32': [260, 500, 400, 1150],
+ 'F33': [20, 160, 180, 1280], 'F34': [180, 120, 340, 1100],
+ 'F35': [200, 380, 360, 1100], 'F36': [220, 580, 290, 750],
+ 'F37': None, 'F38': [180, 400, 330, 1150], 'F39': None,
+ 'F40': [260, 800, 330, 1180],
 }
 
 
@@ -163,7 +163,18 @@ def build_one(frame):
         sm_solid = (sm_solid & (limb_mask <= 0.5)).astype(np.uint8)
         sm_solid = _largest_cc(sm_solid).astype(bool)
 
-    # 先按元素类型清洗误框的墙面/石柱/红布/肤色，再与人物主体严格互斥
+    # 人物完整保护区：在 SAM 主体蒙版外再膨胀 8px，并额外包住头脸框区域。
+    # 任何 L2 可动元素一律不得进入此区，避免脸/头发被抠走或摆动时露出背景暗块。
+    protect = cv2.dilate(sm_solid.astype(np.uint8), np.ones((17, 17), np.uint8)).astype(bool)
+    box = SUBJECT_BOX.get(frame)
+    if box is not None:
+        bx0, by0, bx1, by1 = box
+        # 头脸区额外左右上下各扩 12px，兜住 SAM 漏掉的发丝与脸边缘
+        protect[max(0, by0 - 12):min(H, by0 + int((by1 - by0) * 0.52) + 12),
+                max(0, bx0 - 12):min(W, bx1 + 12)] = True
+    protect = cv2.dilate(protect.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+
+    # 先按元素类型清洗误框的墙面/石柱/红布，再与人物保护区严格互斥
     for sp in sprites:
         a = sp['alpha']
         x0, y0 = sp['sx0'], sp['sy0']
@@ -173,29 +184,28 @@ def build_one(frame):
         full = sanitize_sprite(full, src, sp['el'])
         sp['alpha'] = full[y0:y0 + ah, x0:x0 + aw]
 
-    # QA-1：剔除误含人物主体（脸/头/身体）的可动元素，避免摆动时牵动五官
+    # QA-1：发丝一律不做（贴脸必出暗块/撕裂）；其余元素若触碰人物保护区即整体剔除。
+    # 保留 limb 特例（F22 悬空腿整块从 L1 让渡给 L2，腿与鞋一体摆动）。
     valid, dropped = [], []
     drop_mask = np.zeros((H, W), np.float32)
     for sp in sprites:
         a = sp['alpha']
         x0, y0, ah, aw = sp['sx0'], sp['sy0'], a.shape[0], a.shape[1]
-        sm_loc = sm_solid[y0:y0 + ah, x0:x0 + aw]
+        pr_loc = protect[y0:y0 + ah, x0:x0 + aw]
         ab = a > 0.10
         tot = int(ab.sum())
-        ratio = float((ab & sm_loc).sum()) / max(1, tot)
+        touch = float((ab & pr_loc).sum())
         name = sp['el']['name']
-        is_limb = sp['el'].get('type') == 'limb'
-        lim_overlap = 0.05 if sp['el'].get('type') == 'hair' else 0.18
-        if tot < 30 or (not is_limb
-                        and sp['el'].get('type') in ('hair', 'fabric', 'foliage', 'cloud', 'bird')
-                        and ratio > lim_overlap):
-            dropped.append(f'{name}({ratio:.2f})')
+        typ = sp['el'].get('type')
+        is_limb = typ == 'limb'
+        if tot < 30 or (typ == 'hair' and not is_limb) or (not is_limb and touch > 0):
+            dropped.append(f'{name}(touch={int(touch)})')
             drop_mask[y0:y0 + ah, x0:x0 + aw] = np.maximum(
                 drop_mask[y0:y0 + ah, x0:x0 + aw], a)
             continue
-        # QA-2：保留元素严格扣除人物主体，L1 与 L2 零重叠
+        # QA-2：保留元素严格避开人物保护区；L1 人物层不再挖洞，零撕裂
         if not is_limb:
-            sp['alpha'] = a * (~sm_loc).astype(np.float32)
+            sp['alpha'] = a * (~pr_loc).astype(np.float32)
         if float((sp['alpha'] > 0.05).sum()) < 20:
             dropped.append(f'{name}(empty)')
             continue
@@ -213,16 +223,15 @@ def build_one(frame):
 
     out_dir = os.path.join(LAYERS, frame)
     os.makedirs(out_dir, exist_ok=True)
-    # L1 人物层：扣除可动元素区
+    # L1 人物层：完整保留，绝不按 L2 挖洞（挖洞会在摆动时露出背景暗块、撕裂人脸）
     if sm is not None:
         sm_soft = cv2.GaussianBlur(sm_solid.astype(np.float32), (0, 0), 0.8)
-        sm_soft = sm_soft * (occ_el == 0).astype(np.float32)
         save_rgba(os.path.join(out_dir, 'L1_subject.png'), src, sm_soft)
-        fg = (sm_solid | (occ_el > 0)).astype(np.uint8)
+        fg = (sm_solid | (drop_mask > 0.05) | (occ_el > 0)).astype(np.uint8)
     else:
         save_rgba(os.path.join(out_dir, 'L1_subject.png'),
                   np.zeros_like(src), np.zeros((H, W), np.float32))
-        fg = (occ_el > 0).astype(np.uint8)
+        fg = ((drop_mask > 0.05) | (occ_el > 0)).astype(np.uint8)
     # L0 背景层：整体修补人物 + 全部可动元素，视差恒为 0
     fg_d = cv2.dilate(fg, np.ones((5, 5), np.uint8))
     bg = cv2.inpaint(cv2.cvtColor((clean * 255).astype(np.uint8), cv2.COLOR_RGB2BGR),

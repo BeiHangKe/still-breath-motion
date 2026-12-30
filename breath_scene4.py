@@ -22,9 +22,9 @@ from breath_pipeline import FF, rz, screen_patch, dot, GLOW_WARM, GLOW_SMOKE
 
 LAYERS = os.path.join(ROOT, 'layers')
 W, H = 720, 1280
-MOTION_GAIN = 1.25     # 可动元素摆幅倍率
+MOTION_GAIN = 0.90     # 可动元素摆幅倍率（壁纸级克制，避免露底）
 LIMB_GAIN = 1.00       # 悬空肢体整块微摆倍率（腿与鞋一体，柔和不过摆）
-LIGHT_GAIN = 0.72      # 全局光斑强度压低，主光改由场景内部分层自发光驱动
+LIGHT_GAIN = 0.52      # 全局光斑强度压低，主光改由场景内部分层自发光驱动
 DRIFT_GAIN = 0.70      # 光斑漂移倍率
 MOTE_GAIN = 1.05       # 浮尘密度倍率
 BG_PARALLAX = 0.0      # 背景与人物严格同步，杜绝木板/墙面等静止结构相对滑动
@@ -33,8 +33,8 @@ ZOOM_GAIN = 0.55       # 镜头慢推拉幅度倍率
 PAN_GAIN = 0.25        # 镜头摇移幅度倍率
 BREATH_GAIN = 0.016    # 随音乐双向缩放呼吸半幅（约 ±1.1%~1.8%，平滑不晃眼）
 BREATH_BEATS = 8.0     # 每 8 拍完成一次「吸—呼」，与乐句同频
-SELF_GLOW_GAIN = 1.00  # 场景内分层自发光总强度（灯芯/窗格/夕阳等发光体）
-BEAT_GLOW_GAIN = 0.65  # 音乐节拍对自发光的呼吸调制深度
+SELF_GLOW_GAIN = 0.85  # 场景内分层自发光总强度（壁纸级柔和，不露光块）
+BEAT_GLOW_GAIN = 0.45  # 音乐节拍对自发光的呼吸调制深度
 
 _FEAT = json.load(open(os.path.join(ROOT, 'handoff/features.json')))
 BEAT_TIMES = _FEAT['beat_times']
@@ -307,9 +307,9 @@ def render_scene(still, anchors, out, dur=5.0, W=W, H=H, fps=30, crf=18):
                 if w < 0.002:
                     continue
                 reg = scene[y0:y1, x0:x1]
-                c = self_core[y0:y1, x0:x1][:, :, :3] * (w * 1.75)
+                c = self_core[y0:y1, x0:x1][:, :, :3] * (w * 1.15)
                 reg[:] = 1 - (1 - reg) * (1 - c)
-                h = self_halo[y0:y1, x0:x1][:, :, :3] * (w * 0.85)
+                h = self_halo[y0:y1, x0:x1][:, :, :3] * (w * 0.55)
                 reg[:] = 1 - (1 - reg) * (1 - h)
 
         # L2 可动元素层：绕锚点刚体微摆
