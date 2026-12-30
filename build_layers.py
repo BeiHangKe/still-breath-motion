@@ -102,36 +102,9 @@ def _largest_cc(m):
 
 
 def sanitize_sprite(alpha_full, rgb, el):
-    """按元素类型清洗蒙版：剔除误框的灰墙/石柱与过大的连续色块（红布/红墙），只留真实可动物体。
-    人脸与身体由重标后的 SUBJECT_BOX + QA-1 严格互斥保护，不再用宽泛肤色阈值误杀暖色秋叶。"""
-    typ = el.get('type')
-    if typ in ('limb', 'cloud'):
-        return alpha_full
-    hsv = cv2.cvtColor((rgb * 255).astype(np.uint8), cv2.COLOR_RGB2HSV)
-    Hh, S, V = cv2.split(hsv)
-    keep = np.ones(alpha_full.shape, bool)
-    if typ == 'foliage':
-        # 绿叶或暖色秋叶；剔除灰白墙/石阶等低饱和静态结构
-        green = (Hh >= 26) & (Hh <= 100) & (S > 32) & (V > 35)
-        autumn = (Hh >= 3) & (Hh <= 38) & (S > 75) & (V > 75)
-        keep = green | autumn
-    elif typ == 'fabric':
-        # 纸片/布幔：排除过暗墙体与高饱和红布
-        keep = (V > 110) & (S < 150)
-    elif typ == 'hair':
-        keep = (V < 200) & (S > 25)
-
-    m = ((alpha_full > 0.08) & keep).astype(np.uint8)
-    # 连通域级清理：过大的连续块几乎必为墙面/红布/石柱，而非单片叶、纸或鸟
-    lim = {'foliage': 6000, 'bird': 1600, 'fabric': 9000, 'hair': 3000}.get(typ, 1 << 30)
-    n, lab, stats, _ = cv2.connectedComponentsWithStats(m, 8)
-    out = np.zeros_like(alpha_full, np.float32)
-    for k in range(1, n):
-        area = int(stats[k, cv2.CC_STAT_AREA])
-        if area < 25 or area > lim:
-            continue
-        out[lab == k] = alpha_full[lab == k]
-    return out
+    """保留原始 SAM 轮廓：不再做像素级颜色过滤（过滤会把叶/布抠出破洞与碎边）。
+    误含墙面的元素改为整项剔除并由人工验收把关。"""
+    return alpha_full
 
 
 def build_one(frame):
@@ -214,7 +187,7 @@ def build_one(frame):
     dm = np.clip(drop_mask, 0, 1)[:, :, None]
     clean = clean * (1 - dm) + src * dm
 
-    # 汇总所有可动元素占用区
+    # 汇总所有「最终保留」的可动元素占用区
     occ_el = np.zeros((H, W), np.uint8)
     for sp in valid:
         x0, y0, ah, aw = sp['sx0'], sp['sy0'], sp['alpha'].shape[0], sp['alpha'].shape[1]
@@ -223,20 +196,18 @@ def build_one(frame):
 
     out_dir = os.path.join(LAYERS, frame)
     os.makedirs(out_dir, exist_ok=True)
-    # L1 人物层：完整保留，绝不按 L2 挖洞（挖洞会在摆动时露出背景暗块、撕裂人脸）
-    if sm is not None:
-        sm_soft = cv2.GaussianBlur(sm_solid.astype(np.float32), (0, 0), 0.8)
-        save_rgba(os.path.join(out_dir, 'L1_subject.png'), src, sm_soft)
-        fg = (sm_solid | (drop_mask > 0.05) | (occ_el > 0)).astype(np.uint8)
-    else:
-        save_rgba(os.path.join(out_dir, 'L1_subject.png'),
-                  np.zeros_like(src), np.zeros((H, W), np.float32))
-        fg = ((drop_mask > 0.05) | (occ_el > 0)).astype(np.uint8)
-    # L0 背景层：整体修补人物 + 全部可动元素，视差恒为 0
-    fg_d = cv2.dilate(fg, np.ones((5, 5), np.uint8))
-    bg = cv2.inpaint(cv2.cvtColor((clean * 255).astype(np.uint8), cv2.COLOR_RGB2BGR),
-                     fg_d * 255, 3, cv2.INPAINT_TELEA)
-    bg = cv2.cvtColor(bg, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+    # L1 人物层取消实心覆盖：人物/墙面/五官全部留在 L0 原图里，随统一相似变换整体运动，
+    # 从根上杜绝「主体蒙版抠偏 → 头发被抹掉、脸被撕出暗块」这类伪影。
+    save_rgba(os.path.join(out_dir, 'L1_subject.png'),
+              np.zeros_like(src), np.zeros((H, W), np.float32))
+    # L0 背景层：原图本体 + 仅在最终保留的可动元素下方用 prepare_scene 的结果补背景
+    # （被清洗/剔除的元素像素原样保留，绝不再出现破洞、模糊残影）
+    M = np.zeros((H, W), np.float32)
+    for sp in valid:
+        x0, y0, ah, aw = sp['sx0'], sp['sy0'], sp['alpha'].shape[0], sp['alpha'].shape[1]
+        M[y0:y0 + ah, x0:x0 + aw] = np.maximum(M[y0:y0 + ah, x0:x0 + aw], sp['alpha'])
+    M = cv2.dilate((M > 0.04).astype(np.float32), np.ones((5, 5), np.uint8))[:, :, None]
+    bg = src * (1 - M) + clean * M
     cv2.imwrite(os.path.join(out_dir, 'L0_background.png'),
                 cv2.cvtColor((bg * 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
     # L2 可动元素独立 RGBA 图层（先清掉旧残留，避免被 QA 拦截的元素仍留在目录）
@@ -261,13 +232,14 @@ def build_one(frame):
     # QA-3：互斥性与静态区重建误差
     l1 = cv2.imread(os.path.join(out_dir, 'L1_subject.png'), cv2.IMREAD_UNCHANGED)[:, :, 3]
     overlap = int(((l1 > 13) & (occ_el > 0)).sum())
-    static = (fg_d == 0)
+    static = (M[:, :, 0] == 0)
     recon_err = float(np.mean(np.abs(bg[static] - src[static]))) if static.any() else 0.0
     qa = dict(overlap=overlap, recon_err=round(recon_err, 5), dropped=dropped)
-    if dropped or overlap or recon_err > 0.02:
-        print(f'   [QA] {frame} overlap={overlap} recon_err={recon_err:.4f} dropped={dropped}',
+    if overlap or recon_err > 0.001:
+        print(f'   [QA] {frame} overlap={overlap} recon_err={recon_err:.5f} dropped={dropped}',
               flush=True)
-    return dict(frame=frame, subject=bool(sm is not None), motion=names, qa=qa,
+    print(f'   {frame} dropped={dropped}', flush=True)
+    return dict(frame=frame, subject=False, motion=names, qa=qa,
                 background='L0_background.png', light='L3_light.png')
 
 

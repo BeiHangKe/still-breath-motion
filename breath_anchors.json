@@ -368,50 +368,6 @@
     "keep": "all"
    },
    {
-    "name": "cloudSunR",
-    "type": "cloud",
-    "box_px": [
-     512,
-     212,
-     662,
-     254
-    ],
-    "drift": 14,
-    "keep": "all"
-   },
-   {
-    "name": "bird1",
-    "type": "bird",
-    "box_px": [
-     308,
-     640,
-     344,
-     664
-    ],
-    "drift": 26,
-    "bob": 1.6,
-    "freq": 0.45,
-    "phase": 0.3,
-    "deg": 3.0,
-    "keep": "largest"
-   },
-   {
-    "name": "bird3",
-    "type": "bird",
-    "box_px": [
-     300,
-     684,
-     340,
-     708
-    ],
-    "drift": 24,
-    "bob": 1.5,
-    "freq": 0.48,
-    "phase": 3.2,
-    "deg": 2.6,
-    "keep": "largest"
-   },
-   {
     "name": "bird4",
     "type": "bird",
     "box_px": [
@@ -460,24 +416,6 @@
     ]
    },
    {
-    "name": "plantL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     734,
-     146,
-     912
-    ],
-    "pivot_px": [
-     60,
-     900
-    ],
-    "deg": 1.5,
-    "period": 2.6,
-    "phase": 0.5,
-    "keep": "all"
-   },
-   {
     "name": "plantOr",
     "type": "foliage",
     "box_px": [
@@ -512,27 +450,6 @@
     "period": 2.9,
     "phase": 2.0,
     "keep": "all"
-   },
-   {
-    "name": "hair",
-    "type": "hair",
-    "box_px": [
-     260,
-     730,
-     386,
-     818
-    ],
-    "pivot_px": [
-     315,
-     752
-    ],
-    "deg": 0.9,
-    "period": 3.8,
-    "phase": 0.5,
-    "keep": "largest",
-    "variant": 2,
-    "sway_x": 1.0,
-    "sway_y": 0.4
    }
   ],
   "motes_gain": 1.15,
@@ -610,69 +527,7 @@
    }
   ],
   "motes_gain": 1.18,
-  "elements": [
-   {
-    "name": "hairStrandA",
-    "type": "hair",
-    "box_px": [
-     115,
-     250,
-     205,
-     335
-    ],
-    "pivot_px": [
-     195,
-     258
-    ],
-    "deg": 1.3,
-    "period": 3.6,
-    "phase": 0.4,
-    "sway_x": 1.44,
-    "sway_y": 0.48,
-    "keep": "largest"
-   },
-   {
-    "name": "hairStrandB",
-    "type": "hair",
-    "box_px": [
-     120,
-     305,
-     180,
-     375
-    ],
-    "pivot_px": [
-     170,
-     310
-    ],
-    "deg": 1.45,
-    "period": 4.0,
-    "phase": 2.0,
-    "sway_x": 1.62,
-    "sway_y": 0.64,
-    "keep": "largest"
-   },
-   {
-    "name": "plantFG",
-    "type": "foliage",
-    "box_px": [
-     0,
-     900,
-     190,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     30,
-     1270
-    ],
-    "deg": 1.6,
-    "period": 3.0,
-    "phase": 0.9,
-    "sway_x": 1.8,
-    "sway_y": 0.6
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F03": {
@@ -732,68 +587,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "leafL",
-    "type": "fabric",
-    "box_px": [
-     0,
-     560,
-     125,
-     685
-    ],
-    "pivot_px": [
-     62,
-     622
-    ],
-    "deg": 2.0,
-    "period": 5.2,
-    "phase": 0.7,
-    "sway_x": 3.2,
-    "sway_y": 1.92,
-    "keep": "all"
-   },
-   {
-    "name": "leafTop",
-    "type": "fabric",
-    "box_px": [
-     600,
-     200,
-     700,
-     290
-    ],
-    "pivot_px": [
-     620,
-     250
-    ],
-    "deg": 1.2,
-    "period": 4.8,
-    "phase": 0.9,
-    "sway_x": 1.6,
-    "sway_y": 0.8,
-    "keep": "all"
-   },
-   {
-    "name": "leafMid",
-    "type": "fabric",
-    "box_px": [
-     590,
-     360,
-     700,
-     460
-    ],
-    "pivot_px": [
-     620,
-     420
-    ],
-    "deg": 1.2,
-    "period": 4.8,
-    "phase": 2.3,
-    "sway_x": 1.6,
-    "sway_y": 0.8,
-    "keep": "all"
-   }
-  ],
+  "elements": [],
   "motes_gain": 1.18,
   "wind": 1.0
  },
@@ -854,29 +648,7 @@
     "drift_period": 6.2
    }
   ],
-  "elements": [
-   {
-    "name": "curtain",
-    "type": "fabric",
-    "box_px": [
-     540,
-     20,
-     720,
-     360
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     640,
-     40
-    ],
-    "deg": 1.3,
-    "period": 4.2,
-    "phase": 0.8,
-    "sway_x": 1.2,
-    "sway_y": 0.4
-   }
-  ],
+  "elements": [],
   "motes_gain": 1.18,
   "wind": 0.0
  },
@@ -937,29 +709,7 @@
     "drift_period": 6.2
    }
   ],
-  "elements": [
-   {
-    "name": "plantL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     390,
-     95,
-     580
-    ],
-    "keep": "all",
-    "variant": 0,
-    "pivot_px": [
-     10,
-     570
-    ],
-    "deg": 1.5,
-    "period": 3.2,
-    "phase": 0.6,
-    "sway_x": 1.5,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "motes_gain": 1.18,
   "wind": 0.0,
   "light_beams": [
@@ -1259,29 +1009,7 @@
     "drift_period": 5.8
    }
   ],
-  "elements": [
-   {
-    "name": "plantRed",
-    "type": "foliage",
-    "box_px": [
-     80,
-     410,
-     240,
-     570
-    ],
-    "keep": "all",
-    "variant": 0,
-    "pivot_px": [
-     110,
-     550
-    ],
-    "deg": 1.5,
-    "period": 3.1,
-    "phase": 1.2,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.42,
@@ -1416,84 +1144,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     165,
-     400,
-     270,
-     650
-    ],
-    "pivot_px": [
-     215,
-     430
-    ],
-    "deg": 1.67,
-    "period": 3.6,
-    "phase": 0.4,
-    "sway_x": 2.16,
-    "sway_y": 0.8,
-    "keep": "all"
-   },
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     145,
-     640,
-     320,
-     940
-    ],
-    "pivot_px": [
-     220,
-     650
-    ],
-    "deg": 1.16,
-    "period": 4.2,
-    "phase": 1.8,
-    "sway_x": 1.44,
-    "sway_y": 0.48,
-    "keep": "all"
-   },
-   {
-    "name": "cloudM",
-    "type": "cloud",
-    "box_px": [
-     210,
-     0,
-     520,
-     145
-    ],
-    "drift": 13,
-    "bob": 1.6,
-    "phase": 1.5,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
-    "name": "plantFG",
-    "type": "foliage",
-    "box_px": [
-     520,
-     760,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     690,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 2.8,
-    "phase": 1.5,
-    "sway_x": 1.8,
-    "sway_y": 0.6
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "cloud_ymax": 0.46,
   "cloud_xmin": 0.0,
@@ -1544,37 +1195,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "lantern",
-    "type": "fabric",
-    "box_px": [
-     300,
-     50,
-     420,
-     170
-    ],
-    "keep": "all",
-    "variant": 2,
-    "pivot_px": [
-     360,
-     60
-    ],
-    "deg": 1.0,
-    "period": 4.5,
-    "phase": 1.1,
-    "sway_x": 1.0,
-    "sway_y": 0.4,
-    "mask_drop": [
-     [
-      0,
-      0,
-      720,
-      48
-     ]
-    ]
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "light_beams": [
    {
@@ -1709,71 +1330,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     260,
-     440,
-     370,
-     630
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     340,
-     460
-    ],
-    "deg": 1.2,
-    "period": 3.6,
-    "phase": 0.8,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantTop",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     190,
-     280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.0,
-    "phase": 1.3,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBot",
-    "type": "foliage",
-    "box_px": [
-     0,
-     980,
-     220,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.2,
-    "phase": 2.1,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 0.0,
   "light_beams": [
    {
@@ -1984,28 +1541,7 @@
     "drift_period": 7.3
    }
   ],
-  "elements": [
-   {
-    "name": "photo1",
-    "type": "fabric",
-    "box_px": [
-     0,
-     420,
-     360,
-     790
-    ],
-    "pivot_px": [
-     290,
-     720
-    ],
-    "deg": 1.3,
-    "period": 4.5,
-    "phase": 1.1,
-    "sway_x": 1.44,
-    "sway_y": 0.64,
-    "keep": "all"
-   }
-  ],
+  "elements": [],
   "wind": 0.0
  },
  "F19": {
@@ -2126,112 +1662,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     378,
-     482,
-     424,
-     532
-    ],
-    "pivot_px": [
-     418,
-     484
-    ],
-    "deg": 1.23,
-    "period": 3.5,
-    "phase": 0.4,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "vineL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     360,
-     360
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     30,
-     10
-    ],
-    "deg": 1.3,
-    "period": 3.4,
-    "phase": 0.5,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "vineR",
-    "type": "foliage",
-    "box_px": [
-     360,
-     0,
-     720,
-     360
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     690,
-     10
-    ],
-    "deg": 1.3,
-    "period": 3.6,
-    "phase": 1.9,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     900,
-     220,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 1.0,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     500,
-     820,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.2,
-    "phase": 2.3,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.62,
@@ -2305,70 +1736,7 @@
     "drift_period": 7.3
    }
   ],
-  "elements": [
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     560,
-     700,
-     720,
-     980
-    ],
-    "pivot_px": [
-     600,
-     710
-    ],
-    "deg": 1.01,
-    "period": 4.6,
-    "phase": 2.0,
-    "sway_x": 1.26,
-    "sway_y": 0.48,
-    "keep": "all"
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     920,
-     280,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 2.9,
-    "phase": 0.6,
-    "sway_x": 1.8,
-    "sway_y": 0.6
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     500,
-     940,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 2,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.1,
-    "phase": 1.8,
-    "sway_x": 1.8,
-    "sway_y": 0.6
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F22": {
@@ -2554,90 +1922,7 @@
     "drift_period": 5.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     90,
-     200,
-     270,
-     480
-    ],
-    "pivot_px": [
-     180,
-     230
-    ],
-    "deg": 1.38,
-    "period": 3.9,
-    "phase": 1.2,
-    "sway_x": 1.8,
-    "sway_y": 0.64,
-    "keep": "all"
-   },
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     60,
-     820,
-     320,
-     1150
-    ],
-    "pivot_px": [
-     180,
-     830
-    ],
-    "deg": 1.01,
-    "period": 4.8,
-    "phase": 2.4,
-    "sway_x": 1.26,
-    "sway_y": 0.48,
-    "keep": "all"
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     1000,
-     190,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 1.2,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     500,
-     1000,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.3,
-    "phase": 2.4,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F24": {
@@ -2684,86 +1969,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     175,
-     358,
-     225,
-     446
-    ],
-    "pivot_px": [
-     220,
-     362
-    ],
-    "deg": 1.23,
-    "period": 4.38,
-    "phase": 0.4,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "paper1",
-    "type": "fabric",
-    "box_px": [
-     280,
-     750,
-     480,
-     1000
-    ],
-    "pivot_px": [
-     360,
-     800
-    ],
-    "deg": 1.59,
-    "period": 4.0,
-    "phase": 1.6,
-    "sway_x": 1.8,
-    "sway_y": 0.64,
-    "keep": "all"
-   },
-   {
-    "name": "bird1",
-    "type": "bird",
-    "box_px": [
-     600,
-     160,
-     690,
-     250
-    ],
-    "keep": "largest",
-    "variant": 2,
-    "drift": 24,
-    "bob": 1.6,
-    "freq": 0.42,
-    "phase": 1.0,
-    "deg": 3.0
-   },
-   {
-    "name": "plantTL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     160,
-     380
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.2,
-    "phase": 1.7,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F25": {
@@ -2810,71 +2016,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "plantTL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     130,
-     400
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.1,
-    "phase": 0.5,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     860,
-     190,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 1.4,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     500,
-     980,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.4,
-    "phase": 2.5,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "light_beams": [
    {
@@ -2948,112 +2090,7 @@
     "drift_period": 5.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     235,
-     412,
-     288,
-     478
-    ],
-    "pivot_px": [
-     278,
-     416
-    ],
-    "deg": 1.35,
-    "period": 3.72,
-    "phase": 2.7,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "paperA",
-    "type": "fabric",
-    "box_px": [
-     220,
-     280,
-     350,
-     430
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     280,
-     320
-    ],
-    "deg": 2.2,
-    "period": 3.4,
-    "phase": 0.5,
-    "sway_x": 2.6,
-    "sway_y": 1.4
-   },
-   {
-    "name": "paperB",
-    "type": "fabric",
-    "box_px": [
-     480,
-     360,
-     640,
-     520
-    ],
-    "keep": "all",
-    "variant": 2,
-    "pivot_px": [
-     540,
-     400
-    ],
-    "deg": 2.2,
-    "period": 3.8,
-    "phase": 1.7,
-    "sway_x": 2.6,
-    "sway_y": 1.4
-   },
-   {
-    "name": "plantTL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     220,
-     560
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.0,
-    "phase": 0.8,
-    "sway_x": 1.5,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     960,
-     240,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.3,
-    "phase": 2.0,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.58,
@@ -3113,69 +2150,7 @@
     "drift_period": 5.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     150,
-     320,
-     270,
-     580
-    ],
-    "pivot_px": [
-     190,
-     360
-    ],
-    "deg": 1.52,
-    "period": 3.7,
-    "phase": 1.4,
-    "sway_x": 1.98,
-    "sway_y": 0.64,
-    "keep": "all"
-   },
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     150,
-     620,
-     310,
-     920
-    ],
-    "pivot_px": [
-     200,
-     630
-    ],
-    "deg": 1.01,
-    "period": 4.5,
-    "phase": 2.3,
-    "sway_x": 1.26,
-    "sway_y": 0.48,
-    "keep": "all"
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     800,
-     250,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 1.1,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "light_beams": [
    {
@@ -3249,71 +2224,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "plantTR",
-    "type": "foliage",
-    "box_px": [
-     420,
-     0,
-     720,
-     380
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.2,
-    "phase": 0.6,
-    "sway_x": 1.5,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     900,
-     250,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.1,
-    "phase": 1.6,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     480,
-     880,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.4,
-    "phase": 2.3,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F29": {
@@ -3494,38 +2405,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "cloudL",
-    "type": "cloud",
-    "box_px": [
-     0,
-     50,
-     390,
-     300
-    ],
-    "drift": 12,
-    "bob": 1.6,
-    "phase": 0.5,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
-    "name": "cloudR",
-    "type": "cloud",
-    "box_px": [
-     410,
-     50,
-     720,
-     250
-    ],
-    "drift": 14,
-    "bob": 1.6,
-    "phase": 1.9,
-    "period": 8.0,
-    "keep": "all"
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "cloud_ymax": 0.46,
   "cloud_xmin": 0.0,
@@ -3646,79 +2526,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     240,
-     378,
-     296,
-     456
-    ],
-    "pivot_px": [
-     290,
-     382
-    ],
-    "deg": 1.23,
-    "period": 3.94,
-    "phase": 0.4,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "cloudL",
-    "type": "cloud",
-    "box_px": [
-     0,
-     0,
-     355,
-     245
-    ],
-    "drift": 13,
-    "bob": 1.6,
-    "phase": 0.3,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
-    "name": "cloudR",
-    "type": "cloud",
-    "box_px": [
-     440,
-     0,
-     720,
-     245
-    ],
-    "drift": 11,
-    "bob": 1.5,
-    "phase": 1.7,
-    "period": 8.0,
-    "keep": "all"
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     920,
-     260,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 0.9,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "cloud_ymax": 0.46,
   "cloud_xmin": 0.0,
@@ -3769,49 +2577,7 @@
     "drift_period": 6.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     40,
-     430,
-     250,
-     660
-    ],
-    "pivot_px": [
-     150,
-     460
-    ],
-    "deg": 1.52,
-    "period": 3.5,
-    "phase": 0.9,
-    "sway_x": 1.98,
-    "sway_y": 0.8,
-    "keep": "all"
-   },
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     860,
-     210,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.2,
-    "phase": 1.4,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0
  },
  "F34": {
@@ -3932,28 +2698,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     200,
-     710,
-     350,
-     870
-    ],
-    "pivot_px": [
-     250,
-     740
-    ],
-    "deg": 1.23,
-    "period": 3.9,
-    "phase": 1.3,
-    "sway_x": 1.62,
-    "sway_y": 0.64,
-    "keep": "all"
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.51,
@@ -4013,49 +2758,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "coat1",
-    "type": "fabric",
-    "box_px": [
-     170,
-     760,
-     250,
-     960
-    ],
-    "pivot_px": [
-     195,
-     770
-    ],
-    "deg": 1.01,
-    "period": 4.4,
-    "phase": 1.5,
-    "sway_x": 1.08,
-    "sway_y": 0.48,
-    "keep": "all"
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     520,
-     780,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.3,
-    "phase": 1.0,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.5,
@@ -4263,87 +2966,7 @@
     "drift_period": 5.8
    }
   ],
-  "elements": [
-   {
-    "name": "hair1",
-    "type": "hair",
-    "box_px": [
-     214,
-     362,
-     272,
-     452
-    ],
-    "pivot_px": [
-     262,
-     366
-    ],
-    "deg": 1.35,
-    "period": 4.16,
-    "phase": 2.7,
-    "sway_x": 1.53,
-    "sway_y": 0.56,
-    "keep": "largest"
-   },
-   {
-    "name": "vineTL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     0,
-     200,
-     440
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     10
-    ],
-    "deg": 1.4,
-    "period": 3.2,
-    "phase": 0.7,
-    "sway_x": 1.4,
-    "sway_y": 0.5
-   },
-   {
-    "name": "bird1",
-    "type": "bird",
-    "box_px": [
-     500,
-     160,
-     600,
-     260
-    ],
-    "keep": "largest",
-    "variant": 1,
-    "drift": 24,
-    "bob": 1.6,
-    "freq": 0.42,
-    "phase": 2.1,
-    "deg": 3.0
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     520,
-     960,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.1,
-    "phase": 1.8,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "wind": 1.0,
   "light_beams": [
    {
@@ -4499,50 +3122,7 @@
     "drift_period": 6.3
    }
   ],
-  "elements": [
-   {
-    "name": "plantBL",
-    "type": "foliage",
-    "box_px": [
-     0,
-     980,
-     280,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     20,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.3,
-    "phase": 1.2,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   },
-   {
-    "name": "plantBR",
-    "type": "foliage",
-    "box_px": [
-     480,
-     980,
-     720,
-     1280
-    ],
-    "keep": "all",
-    "variant": 1,
-    "pivot_px": [
-     700,
-     1270
-    ],
-    "deg": 1.5,
-    "period": 3.0,
-    "phase": 2.4,
-    "sway_x": 1.6,
-    "sway_y": 0.5
-   }
-  ],
+  "elements": [],
   "light_beams": [
    {
     "x": 0.5,

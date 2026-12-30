@@ -101,12 +101,20 @@ def build_clouds(src, src_u8, cloud_els, W, H, rule='bright', dark_th=34, dark_y
     reg_all = np.zeros((H, W), np.uint8)
     alpha_map = {}
     warm_sky = (Hh < 45) & (V > 205) & (S > 60)
+    assigned = set()
     for el in cloud_els:
         x0, y0, x1, y1 = [int(v) for v in el['box_px']]
-        sub = lab[y0:y1, x0:x1]
-        ids = [i for i in np.unique(sub) if i > 0 and st[i, 4] >= 60]
+        # 按连通域质心归属：每个云块只能被一个元素拿走，避免 F02/F39 出现整片云被抠两次、两个 sprite 互相重影
+        ids = []
+        for i in range(1, n):
+            if i in assigned or st[i, 4] < 60:
+                continue
+            cx, cy = st[i, 0] + st[i, 2] / 2.0, st[i, 1] + st[i, 3] / 2.0
+            if x0 <= cx <= x1 and y0 <= cy <= y1:
+                ids.append(i)
         if rule == 'dark' and ids:
             ids = [max(ids, key=lambda i: st[i, 4])]   # 每个框只取其中最大的一整片云
+        assigned.update(ids)
         sel_m = np.isin(lab, ids).astype(np.uint8)
         if sel_m.sum() < 30:
             alpha_map[el['name']] = (np.zeros((H, W), np.float32), np.zeros((H, W), np.uint8))

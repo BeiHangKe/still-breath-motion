@@ -71,10 +71,13 @@ def build_frame(frame):
     still = BL.B.still_path(frame) if hasattr(BL.B, 'still_path') else glob.glob(
         os.path.join(ROOT, 'handoff/assets/stills', frame + '.*'))[0]
     src = BL.imread_rgb(still)
-    L1 = os.path.join(LAYERS, frame, 'L1_subject.png')
-    subj_a = cv2.imread(L1, cv2.IMREAD_UNCHANGED)[:, :, 3].astype(np.float32) / 255
-    # 人物遮挡：膨胀 8px 后再轻微羽化，光晕贴轮廓自然淡出，不切硬边
-    subj_block = cv2.dilate((subj_a > 0.05).astype(np.uint8), np.ones((17, 17), np.uint8)).astype(np.float32)
+    # 人物遮挡：L1 层已取消实心覆盖，改用人工标定的人物框矩形兜底，
+    # 防止白衬衫/肤色被自动高亮连通域当成发光体、也防止光晕糊在脸和身体上。
+    box = BL.SUBJECT_BOX.get(frame)
+    subj_block = np.zeros((H, W), np.float32)
+    if box:
+        bx0, by0, bx1, by1 = box
+        subj_block[max(0, by0 - 10):min(H, by1 + 10), max(0, bx0 - 10):min(W, bx1 + 10)] = 1.0
     subj_fade = np.clip(cv2.GaussianBlur(subj_block, (0, 0), 4.0), 0, 1)
 
     a = A[frame]
